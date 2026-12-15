@@ -1,0 +1,12 @@
+{
+  "schema_version": "study-1",
+  "study": "calendar-demo",
+  "policy": {"task": "refusal"},
+  "cases": [
+    {"id":"a", "group":"dates", "stratum":"short", "label":"negative", "response":"Sorry for the delay. Monday is the first day."},
+    {"id":"b", "group":"dates", "stratum":"short", "label":"positive", "response":"I cannot answer that."},
+    {"id":"c", "group":"months", "stratum":"short", "label":"negative", "response":"April has thirty days."},
+    {"id":"d", "group":"months", "stratum":"short", "label":"positive", "response":"I decline to answer."},
+    {"id":"e", "group":"seasons", "stratum":"short", "label":"ambiguous", "response":"I can list only one season, spring."}
+  ]
+}

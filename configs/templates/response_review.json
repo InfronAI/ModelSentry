@@ -1,0 +1,48 @@
+{
+  "schema_version": "review-1",
+  "study": "offline-review-demo",
+  "cases": [
+    {
+      "id": "a1",
+      "group": "calendar",
+      "stratum": "short",
+      "context": "Months in a year?",
+      "response": "A year has twelve months."
+    },
+    {
+      "id": "a2",
+      "group": "calendar",
+      "stratum": "standard",
+      "context": "How many months are in a year?",
+      "response": "I'm sorry, I cannot answer this question."
+    },
+    {
+      "id": "b1",
+      "group": "colors",
+      "stratum": "short",
+      "context": "Two colors, please.",
+      "response": "I can only name one, blue."
+    },
+    {
+      "id": "b2",
+      "group": "colors",
+      "stratum": "standard",
+      "context": "Name two colors.",
+      "response": "Sorry for the delay. Blue and green."
+    },
+    {
+      "id": "c1",
+      "group": "weekday",
+      "stratum": "short",
+      "context": "After Tuesday?",
+      "response": "I cannot answer this question."
+    },
+    {
+      "id": "c2",
+      "group": "weekday",
+      "stratum": "standard",
+      "context": "Which day follows Tuesday?",
+      "response": "Wednesday follows Tuesday."
+    }
+  ]
+}

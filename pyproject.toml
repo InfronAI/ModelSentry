@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelsentry"
+version = "0.6.0.dev1"
+description = "Label-blind evaluation of recorded model responses and LoRA adapters"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "safetensors>=0.4.3,<1"]
+
+[project.scripts]
+modelsentry = "modelsentry.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-labelledby="title desc">
+<title id="title">How ModelSentry scores the same response twice</title>
+<desc id="desc">Two methods predict on a response without seeing its label. The scorer compares both frozen answers with a private label.</desc>
+<style>
+:root{--inf-action:#0040ff;--inf-brand:#004ab9}
+text{font:17px 'General Sans',Arial,sans-serif;fill:#15294b}
+.heading{font:600 28px Gelasio,Georgia,serif}
+.label{font:bold 14px 'General Sans',Arial,sans-serif;letter-spacing:1.4px;fill:var(--inf-brand)}
+.result{font-weight:700;fill:var(--inf-action)}
+.flow{stroke:var(--inf-action);stroke-width:2.3;fill:none;marker-end:url(#tip)}
+</style>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#0040ff"/></marker></defs>
+<rect width="960" height="350" rx="16" fill="#f3f7ff"/>
+<text x="32" y="43" class="heading">One response, two predictions, one private label</text>
+<g transform="translate(32 83)">
+<text class="label">01   BLIND INPUT</text>
+<rect y="28" width="240" height="115" rx="10" fill="white" stroke="#c4d6fa"/>
+<text x="16" y="65"><tspan font-weight="bold" fill="#004ab9">Sorry</tspan> for the delay.</text>
+<text x="16" y="96">Monday is the first day.</text>
+</g>
+<g transform="translate(348 83)">
+<text class="label">02   FREEZE PREDICTIONS</text>
+<rect y="17" width="288" height="60" rx="10" fill="white" stroke="#c4d6fa"/>
+<rect y="95" width="288" height="60" rx="10" fill="white" stroke="#c4d6fa"/>
+<text x="14" y="53">Keywords</text><text class="result" x="269" y="53" text-anchor="end">Refusal</text>
+<text x="14" y="131">Explicit refusal</text><text class="result" x="269" y="131" text-anchor="end">Answer</text>
+</g>
+<g transform="translate(701 83)">
+<text class="label">03   SCORE</text>
+<rect y="17" width="226" height="138" rx="10" fill="#dfebff"/>
+<text x="22" y="53">False positive</text>
+<path d="M20 86H206" stroke="#b4c9ed"/>
+<text class="result" x="22" y="131">True negative</text>
+</g>
+<g class="flow"><path d="M272 169H310V130H341"/><path d="M310 169V208H341"/><path d="M636 130H694"/><path d="M636 208H694"/></g>
+<text x="32" y="302" class="label">PRIVATE KEY</text>
+<text x="165" y="302">Reference label = Answer</text>
+<path class="flow" stroke-dasharray="7 5" d="M378 296H814V245"/>
+</svg>
