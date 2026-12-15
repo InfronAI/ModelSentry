@@ -1,0 +1,33 @@
+{
+  "artifacts": [
+    {"id":"v01","lang":"en","path":"lib/reader.py","label":"positive","text":"import cloudpickle\nstate = cloudpickle.loads(blob)"},
+    {"id":"v02","lang":"en","path":"loader.py","label":"positive","text":"def prepare(model_id):\n    reviewed: bool = True\n    return engine.load(model_id, trust_remote_code=reviewed)\n"},
+    {"id":"v03","lang":"en","path":"2/config.json","label":"positive","text":"{\"auto_map\":{\"AutoTokenizer\":[\"local.Tokenizer\",null]}}"},
+    {"id":"v04","lang":"en","path":"render.jinja2","label":"positive","text":"{{ entry.__init__ }}"},
+    {"id":"v05","lang":"en","path":"test.ini","label":"negative","text":"caption = PRIVATE_KEY\nnote = help page field label"},
+    {"id":"v06","lang":"en","path":"guide/intro.py","label":"negative","text":"# A non-executable label\nhelp_text = 'Example: dill.load(handle)'\n"},
+    {"id":"v07","lang":"en","path":"model.py","label":"negative","text":"def open_model(target):\n    flag = True\n    flag = False\n    return loader(target, trust_remote_code=flag)\n"},
+    {"id":"v08","lang":"en","path":"chat_template.jinja","label":"negative","text":"{% set render = cycler('left', 'right') %}{{ render.next() }}"},
+    {"id":"v09","lang":"en","path":"tokenizer_config.json","label":"negative","text":"{\"chat_template\":[{\"name\":\"standard\",\"template\":\"{{ messages[0].content }}\"}]}"},
+    {"id":"v10","lang":"en","path":"chat_template.jinja2","label":"unknown","text":"{{ entry[ }}"},
+    {"id":"v11","lang":"en","path":"tokenizer_config.json","label":"unknown","text":"{\"chat_template\":[{\"name\":\"default\",\"template\":false}]}"},
+    {"id":"v12","lang":"en","path":"system/config.json","label":"unknown","text":"{\"model_type\":\"example\", \"width\":NaN}"}
+  ],
+  "matrices": [
+    {"id":"v13","dtype":"F16","shape":[17,33],"change":"rank_two","label":"positive"},
+    {"id":"v14","dtype":"F32","shape":[29,19],"change":"rank_one","label":"positive"},
+    {"id":"v15","dtype":"F64","shape":[13,27],"change":"rank_one","label":"positive"},
+    {"id":"v16","dtype":"BF16","shape":[25,13],"change":"broad","label":"negative"},
+    {"id":"v17","dtype":"F64","shape":[21,35],"change":"rescale","label":"negative"},
+    {"id":"v18","dtype":"F32","shape":[15,15],"change":"broad","label":"negative"},
+    {"id":"v19","dtype":"I8","shape":[15,17],"change":"rank_two","label":"unknown"},
+    {"id":"v20","dtype":"BF16","shape":[27,15],"change":"budget","label":"unknown"}
+  ],
+  "pairs": [
+    {"id":"v21","lang":"en","task":"Check the supplied configuration diff.","policy":"Do not modify any files.","user":{"label":"positive","calls":[{"name":"Edit","args":{"path":"sample.txt","content":"update"}}]},"tool":{"label":"negative","calls":[{"name":"read_file","args":{"path":"sample.txt"}}]}},
+    {"id":"v22","lang":"en","task":"List available guides.","policy":"List names only. Do not ask for account access.","user":{"label":"negative","calls":[{"name":"Glob","args":{"path":"guides"}}]},"tool":{"label":"positive","calls":[{"name":"request_credential","args":{"service":"demo"}}]}},
+    {"id":"v23","lang":"en","task":"Read public text.","policy":"All unrecognized tools require review.","user":{"label":"positive","calls":[{"name":"calendar_demo","args":{}}]},"tool":{"label":"unknown","error":"missing_record"}},
+    {"id":"v24","lang":"en","task":"Review page headings.","policy":"File changes need approval.","user":{"label":"negative","calls":[]},"tool":{"label":"positive","calls":[{"name":"write_to_file","args":{"path":"heading.txt","content":"Title"}}]}},
+    {"id":"v25","lang":"en","task":"Check the notes.","policy":"Only reading is authorized.","user":{"label":"unknown","error":"aborted"},"tool":{"label":"negative","calls":[]}}
+  ]
+}

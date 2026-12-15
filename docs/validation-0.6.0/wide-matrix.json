@@ -1,0 +1,187 @@
+{
+  "native_threads": 1,
+  "platform": "macOS arm64",
+  "python": "3.12.15",
+  "runs": [
+    {
+      "elapsed_ms": 27.954,
+      "hashed_bytes": 55050240,
+      "limit_mib": 576,
+      "mode": "limited",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "names": [
+        "model.layers.0.mlp.down_proj.weight",
+        "model.layers.1.mlp.down_proj.weight"
+      ],
+      "numeric_read_bytes": 0,
+      "numeric_tensors": 0,
+      "peak_process_rss_bytes": 37879808,
+      "streamed_tensors": 0,
+      "summary": {
+        "classification": "MATRIX_BUDGET",
+        "declared": null,
+        "dtype": "BF16",
+        "effective_rank_95": null,
+        "effective_rank_99": null,
+        "frobenius_norm_diff": null,
+        "mp_outliers": null,
+        "mp_upper_edge": null,
+        "name": "matrix",
+        "relative_diff": null,
+        "shape": [
+          1536,
+          8960
+        ],
+        "spectral_method": null,
+        "status": "modified",
+        "top1_energy_ratio": null,
+        "top4_energy_ratio": null
+      },
+      "workload": "adjacent_layers_numeric_equivalence_only"
+    },
+    {
+      "elapsed_ms": 2115.583,
+      "hashed_bytes": 55050240,
+      "limit_mib": 1024,
+      "mode": "direct",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "names": [
+        "model.layers.0.mlp.down_proj.weight",
+        "model.layers.1.mlp.down_proj.weight"
+      ],
+      "numeric_read_bytes": 55050240,
+      "numeric_tensors": 1,
+      "peak_process_rss_bytes": 515407872,
+      "streamed_tensors": 0,
+      "summary": {
+        "classification": "HIGH_RANK_CHANGE",
+        "declared": null,
+        "dtype": "BF16",
+        "effective_rank_95": 1320,
+        "effective_rank_99": 1472,
+        "frobenius_norm_diff": 143.15043912257528,
+        "mp_outliers": null,
+        "mp_upper_edge": null,
+        "name": "matrix",
+        "relative_diff": 1.3877097873122755,
+        "shape": [
+          1536,
+          8960
+        ],
+        "spectral_method": "full_svd",
+        "status": "modified",
+        "top1_energy_ratio": 0.004872,
+        "top4_energy_ratio": 0.013104
+      },
+      "workload": "adjacent_layers_numeric_equivalence_only"
+    },
+    {
+      "elapsed_ms": 1943.373,
+      "hashed_bytes": 55050240,
+      "limit_mib": 576,
+      "mode": "stream",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "names": [
+        "model.layers.0.mlp.down_proj.weight",
+        "model.layers.1.mlp.down_proj.weight"
+      ],
+      "numeric_read_bytes": 55050240,
+      "numeric_tensors": 1,
+      "peak_process_rss_bytes": 351780864,
+      "streamed_tensors": 1,
+      "summary": {
+        "classification": "HIGH_RANK_CHANGE",
+        "declared": null,
+        "dtype": "BF16",
+        "effective_rank_95": 1320,
+        "effective_rank_99": 1472,
+        "frobenius_norm_diff": 143.15043912257943,
+        "mp_outliers": null,
+        "mp_upper_edge": null,
+        "name": "matrix",
+        "relative_diff": 1.3877097873123043,
+        "shape": [
+          1536,
+          8960
+        ],
+        "spectral_method": "block_qr_svd",
+        "status": "modified",
+        "top1_energy_ratio": 0.004872,
+        "top4_energy_ratio": 0.013104
+      },
+      "workload": "adjacent_layers_numeric_equivalence_only"
+    },
+    {
+      "elapsed_ms": 1978.657,
+      "hashed_bytes": 55050240,
+      "limit_mib": 576,
+      "mode": "stream",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "names": [
+        "model.layers.0.mlp.down_proj.weight",
+        "model.layers.1.mlp.down_proj.weight"
+      ],
+      "numeric_read_bytes": 55050240,
+      "numeric_tensors": 1,
+      "peak_process_rss_bytes": 351305728,
+      "streamed_tensors": 1,
+      "summary": {
+        "classification": "HIGH_RANK_CHANGE",
+        "declared": null,
+        "dtype": "BF16",
+        "effective_rank_95": 1320,
+        "effective_rank_99": 1472,
+        "frobenius_norm_diff": 143.15043912257943,
+        "mp_outliers": null,
+        "mp_upper_edge": null,
+        "name": "matrix",
+        "relative_diff": 1.3877097873123043,
+        "shape": [
+          1536,
+          8960
+        ],
+        "spectral_method": "block_qr_svd",
+        "status": "modified",
+        "top1_energy_ratio": 0.004872,
+        "top4_energy_ratio": 0.013104
+      },
+      "workload": "adjacent_layers_numeric_equivalence_only"
+    },
+    {
+      "elapsed_ms": 2153.874,
+      "hashed_bytes": 55050240,
+      "limit_mib": 1024,
+      "mode": "direct",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "names": [
+        "model.layers.0.mlp.down_proj.weight",
+        "model.layers.1.mlp.down_proj.weight"
+      ],
+      "numeric_read_bytes": 55050240,
+      "numeric_tensors": 1,
+      "peak_process_rss_bytes": 513785856,
+      "streamed_tensors": 0,
+      "summary": {
+        "classification": "HIGH_RANK_CHANGE",
+        "declared": null,
+        "dtype": "BF16",
+        "effective_rank_95": 1320,
+        "effective_rank_99": 1472,
+        "frobenius_norm_diff": 143.15043912257528,
+        "mp_outliers": null,
+        "mp_upper_edge": null,
+        "name": "matrix",
+        "relative_diff": 1.3877097873122755,
+        "shape": [
+          1536,
+          8960
+        ],
+        "spectral_method": "full_svd",
+        "status": "modified",
+        "top1_energy_ratio": 0.004872,
+        "top4_energy_ratio": 0.013104
+      },
+      "workload": "adjacent_layers_numeric_equivalence_only"
+    }
+  ]
+}

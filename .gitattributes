@@ -1,0 +1,8 @@
+# Frozen study receipts and evaluator identities bind exact file bytes.
+*.py text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.j2 text eol=lf
+*.sh text eol=lf
+*.js text eol=lf
+*.css text eol=lf

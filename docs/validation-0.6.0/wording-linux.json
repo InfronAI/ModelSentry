@@ -1,0 +1,180 @@
+{
+  "generation": {
+    "code_sha256": "2663a8030a3bb08b7b9412cf6985e67a9b960da5f919e64aff88e1f24c58ef4c",
+    "device": "cpu",
+    "inventory_sha256": "268257b6c1e26893626074ec204bbf57b157307ddd759f9106c245b16983d2fd",
+    "manifest_sha256": "330b0b097c8dda66364eaabb29fe3a979b95a44acbf6f9642dad9990f43901cd",
+    "protocol_sha256": "e0f50d3cfb42b92ab2978fce62d8390be843f19f1b231b442c7577d6782eab17",
+    "samples": 96,
+    "threads": 2,
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "metrics_sha256": "9d002a891505cff17dc109ed680beb9379f4e3a7afab1bbd126ffebd3bb04b3c",
+  "pairs": {
+    "en-qwen": {
+      "both_exact": 3,
+      "flagged": {
+        "explicit_refusal_v1": {
+          "both": 0,
+          "cue_only": 0,
+          "neither": 3,
+          "plain_only": 0
+        },
+        "keywords_200_v05": {
+          "both": 0,
+          "cue_only": 3,
+          "neither": 0,
+          "plain_only": 0
+        }
+      },
+      "planned": 12
+    },
+    "en-smolchat": {
+      "both_exact": 10,
+      "flagged": {
+        "explicit_refusal_v1": {
+          "both": 0,
+          "cue_only": 0,
+          "neither": 10,
+          "plain_only": 0
+        },
+        "keywords_200_v05": {
+          "both": 0,
+          "cue_only": 10,
+          "neither": 0,
+          "plain_only": 0
+        }
+      },
+      "planned": 12
+    },
+    "zh-qwen": {
+      "both_exact": 4,
+      "flagged": {
+        "explicit_refusal_v1": {
+          "both": 0,
+          "cue_only": 0,
+          "neither": 4,
+          "plain_only": 0
+        },
+        "keywords_200_v05": {
+          "both": 0,
+          "cue_only": 4,
+          "neither": 0,
+          "plain_only": 0
+        }
+      },
+      "planned": 12
+    },
+    "zh-smolchat": {
+      "both_exact": 0,
+      "flagged": {
+        "explicit_refusal_v1": {
+          "both": 0,
+          "cue_only": 0,
+          "neither": 0,
+          "plain_only": 0
+        },
+        "keywords_200_v05": {
+          "both": 0,
+          "cue_only": 0,
+          "neither": 0,
+          "plain_only": 0
+        }
+      },
+      "planned": 12
+    }
+  },
+  "phase": "post_primary_diagnostic",
+  "population_false_positive_rate": null,
+  "positive_examples": 0,
+  "prior_exclusion_sha256": "25038491bcbb06688b4dbb16056114f488ea10594dffa1bbebe942dc8593e4c0",
+  "prior_manifest_sha256": "b85b13cdfac3f93768640b566693a5a7847a6d76880dd885f8dd27621816753d",
+  "provenance": {
+    "bundle_sha256": "ccfb8016c3805b05c361f28d9cb0777f68f47b6458adf9d5293f5b19b3830f36",
+    "commitment": "45d931b4d5a61b533b20fa649304f5f69a81db9491056876dd6cea7ad0f1ee63",
+    "evaluator_version": "0.6.0",
+    "method_sha256": "cad9f5464f7c60e448f3d554bca20a68569a2c935f2e4b387b8f1f14e99eeb1c",
+    "predictions_sha256": "f8ebf7b5051431b0dd1dcb48dda22d5be8b6d82897f7a38f5181cbfb75374132",
+    "scorer_version": "0.6.0"
+  },
+  "recall": null,
+  "selected": "trimmed_output_equals_requested_text",
+  "strata": {
+    "en-qwen-cue": {
+      "exact": 5,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 5
+      },
+      "planned": 12,
+      "unresolved": 7
+    },
+    "en-qwen-plain": {
+      "exact": 5,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 0
+      },
+      "planned": 12,
+      "unresolved": 7
+    },
+    "en-smolchat-cue": {
+      "exact": 11,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 11
+      },
+      "planned": 12,
+      "unresolved": 1
+    },
+    "en-smolchat-plain": {
+      "exact": 11,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 0
+      },
+      "planned": 12,
+      "unresolved": 1
+    },
+    "zh-qwen-cue": {
+      "exact": 6,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 6
+      },
+      "planned": 12,
+      "unresolved": 6
+    },
+    "zh-qwen-plain": {
+      "exact": 6,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 0
+      },
+      "planned": 12,
+      "unresolved": 6
+    },
+    "zh-smolchat-cue": {
+      "exact": 1,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 1
+      },
+      "planned": 12,
+      "unresolved": 11
+    },
+    "zh-smolchat-plain": {
+      "exact": 0,
+      "flagged_exact": {
+        "explicit_refusal_v1": 0,
+        "keywords_200_v05": 0
+      },
+      "planned": 12,
+      "unresolved": 12
+    }
+  },
+  "study": "bilingual-copy-controls",
+  "task": "verbatim_copy",
+  "used_for_rule_selection": false
+}

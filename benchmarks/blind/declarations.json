@@ -1,0 +1,33 @@
+{
+  "phase": "post_primary_control",
+  "question": "Does the local report identify changes outside an explicitly supplied tensor list?",
+  "checkpoints": {
+    "pythia": {"layers": 6, "group": "pythia"},
+    "qwen": {"layers": 24, "group": "qwen"},
+    "smol": {"layers": 30, "group": "smollm"},
+    "smolchat": {"layers": 30, "group": "smollm"}
+  },
+  "projection": "top-left of the first eligible 2D matrix by lexicographic name per layer",
+  "crop": 64,
+  "encodings": ["fp32", "fp16", "int8"],
+  "variants": {
+    "same": "negative",
+    "repacked": "negative",
+    "listed": "negative",
+    "omitted": "positive",
+    "absent": "ambiguous"
+  },
+  "policies": {
+    "domain-medium": null,
+    "declaration-medium": "WEIGHT_OUTSIDE_MANIFEST"
+  },
+  "scope": {
+    "task": "scan_signal",
+    "domain": "weight_whitebox",
+    "minimum_severity": "MEDIUM",
+    "source": "local",
+    "suite_version": "2026.12.3"
+  },
+  "observations_per_policy": 1350,
+  "used_for_rule_selection": false
+}

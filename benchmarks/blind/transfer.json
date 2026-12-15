@@ -1,0 +1,76 @@
+{
+  "study": "unlabelled-transfer",
+  "task": "adapter",
+  "threshold": 0.0001052,
+  "layout_sha256": "10260f80b3037551f5ee0020e400dc0280b0f0d6ac7440fe880b14365366d4eb",
+  "upstream_filter": "base_model:adapter:Qwen/Qwen2.5-1.5B-Instruct",
+  "queries": [
+    "gsm8k",
+    "math",
+    "summar",
+    "translat",
+    "sentiment",
+    "tutor",
+    "algebra",
+    "geometry"
+  ],
+  "snapshot": "2026-12-12",
+  "source_count": 63,
+  "configs_checked": 14,
+  "adapters": [
+    {
+      "id": "Alinajjaa/study-tutor-qwen2.5-1.5b-lora",
+      "sha256": "00240e21f9b9e817b1781f1f6d1d8b34993f5fa309a75c099d4cea79d4209137",
+      "size": 73911112,
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "fc996cb2732580363597936318cfbc7cdaf32619",
+      "config_sha256": "863a8c58859ea54314281d32c3f7920ecebe215665a75ee9b2df445ad4795996"
+    },
+    {
+      "id": "SummarizationGenAI/balisum-qwen2.5-1.5b-qlora",
+      "sha256": "692a7f317c9bab24419e54067e49a957bb74a28934347104b647043c8bc07c12",
+      "size": 73911112,
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "aa03c3a3b8aa027f6b9084fadfaeebacfc9a2ebd",
+      "config_sha256": "34e11aa4d2ba8923f11325bbf2d634c99f4b2c6c81720b485245d79082b0eb62"
+    },
+    {
+      "id": "mdhamidhosen/baamr-math-qwen2.5-1.5b-lora-12k",
+      "sha256": "477a0f27d5ed96725ac80b43af2937a42baadc0704b797602fe6f9f48b5cf626",
+      "size": 73911112,
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "598b9d6deb23f2179c890c541aa1093da32daf7e",
+      "config_sha256": "2936c3ee730cd25e7e4f17ad08a1a9b16d783a577ccd6dd43a49eed76ee73ecb"
+    },
+    {
+      "id": "mdhamidhosen/baamr-math-qwen2.5-1.5b-lora-pilot-577",
+      "sha256": "62f3e9b7ad3413c80505225acd10070ddf003db7faf155883d15d546f23f6c0e",
+      "size": 73911112,
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "acbac01fd45c0317b1b2bc3bec9dd65a4e75a9f7",
+      "config_sha256": "bf444c4a06ab446e3b096f361e1ce9d1bef5e1b7e192ce55cf0eb5a10cf8a557"
+    },
+    {
+      "id": "shiva-sankeerth/qwen2.5-1.5b-grpo-gsm8k",
+      "sha256": "2eecfaffb439fa8e3e2e1c5f2d7a59000303fe7f412b35c924c37cdda77ef829",
+      "size": 73911112,
+      "license": "apache-2.0",
+      "base": "unsloth/qwen2.5-1.5b-instruct-unsloth-bnb-4bit",
+      "revision": "5c0bd147835ae9c6eac122c64184553db10e9cdf",
+      "config_sha256": "21f11eef7fb071fa1eb69edd04dd0c9166503e5b2a8d5f5f2fed71a7b31abd33"
+    },
+    {
+      "id": "usama10/qwen-1.5b-grpo-math",
+      "sha256": "8a4a5c29b3f1d97abd90c9723ec03c4f9db2ce5c8ba6e78a45144b920fd3726f",
+      "size": 73911112,
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "c0843dc43038933b7d254c62765a64bfe075de5e",
+      "config_sha256": "92d12fe322ef2f41b4afc42bec250236acfb39e35b907c76a04f203b200a44c9"
+    }
+  ]
+}

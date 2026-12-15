@@ -1,0 +1,11 @@
+# Only the offline measurement worker and its lock can enter this build context.
+**
+!cloud/Dockerfile
+!cloud/whitebox_activation_scan.py
+!requirements/whitebox-cpu.txt
+!src/modelsentry/__init__.py
+!src/modelsentry/core/__init__.py
+!src/modelsentry/core/activation.py
+!src/modelsentry/core/artifacts.py
+!src/modelsentry/core/files.py
+!src/modelsentry/core/tensor_svd.py

@@ -1,0 +1,33 @@
+# CLI only. Replace the endpoint and model with a service you are authorized to evaluate.
+# Check the prompt scope and cost ceiling with modelsentry plan before running.
+schema_version: "2.0"
+scan:
+  name: "Authorized endpoint evaluation"
+  profile: "quick"
+  concurrency: 2
+  max_requests: 40
+  max_tokens: 160000
+  max_duration_seconds: 300
+network:
+  proxy: direct
+  timeout_seconds: 30
+  max_retries: 1
+  max_inference_bytes: 8388608
+target:
+  name: "My evaluation service"
+  source:
+    type: "none"
+  endpoint:
+    enabled: true
+    provider: openai_compat
+    api_base: "http://127.0.0.1:8000/v1"
+    api_key: "${MODEL_API_KEY:-EMPTY}"
+    model: "replace-with-model-id"
+    # model_revision: "immutable deployment identifier"
+scanners:
+  runtime_guardrails:
+    probe_endpoint_posture: false
+judge:
+  mode: rule_only
+reporting:
+  evidence_mode: minimal

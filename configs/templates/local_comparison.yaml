@@ -1,0 +1,27 @@
+# Prepare a small example with python scripts/demo_artifacts.py
+# Paths are relative to the working directory. Use separate, read-only inputs for real comparisons.
+schema_version: "2.0"
+scan:
+  name: "Local tensor comparison"
+  profile: "static-only"
+network:
+  offline: true
+  proxy: direct
+target:
+  name: "Local candidate"
+  source:
+    type: "local"
+    local_path: "reports/demo-models/target"
+    base_local_path: "reports/demo-models/baseline"
+  endpoint:
+    enabled: false
+scanners:
+  weight_whitebox:
+    run_local_shard_diff: true
+    max_matrix_bytes: 268435456
+    # Opt in to bounded block QR for tall or wide floating-point matrices above the dense estimate.
+    stream_large_matrices: false
+    run_svd_self_test: false
+    # activation_report: reports/activation.json
+reporting:
+  evidence_mode: "minimal"

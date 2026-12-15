@@ -1,0 +1,374 @@
+{
+  "engine-2048": {
+    "activation": {
+      "anomalous_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "device": "mps",
+      "dtype": "torch.float32",
+      "method": "last_token_contrast_v3",
+      "num_layers": 30,
+      "verdict": "ACTIVATION_DRIFT_DETECTED"
+    },
+    "aggregate_score_available": true,
+    "largest_matrix": {
+      "classification": "HIGH_RANK_CHANGE",
+      "effective_rank_95": 499,
+      "effective_rank_99": 553,
+      "frobenius_norm_diff": 83.6308470795773,
+      "relative_diff": 0.11671756344008447,
+      "shape": [
+        49152,
+        576
+      ],
+      "spectral_method": "full_svd",
+      "top1_energy_ratio": 0.012606,
+      "top4_energy_ratio": 0.029325
+    },
+    "limit_mib": 2048,
+    "network_requests": 0,
+    "peak_process_rss_bytes": 1049657344,
+    "scan_status": "completed",
+    "stream_large_matrices": false,
+    "streamed_tensors": 0,
+    "weight_coverage": {
+      "planned": 3,
+      "skipped": 0,
+      "valid": 3
+    },
+    "weights": {
+      "above_rank_threshold_count": 211,
+      "baseline_digest": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+      "hashed_bytes": 538060032,
+      "low_rank_count": 0,
+      "modified_count": 272,
+      "numeric_tensors": 272,
+      "skipped_numeric_count": 0,
+      "target_digest": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+      "total_bytes": 538060032,
+      "total_tensors": 272
+    }
+  },
+  "engine-256": {
+    "activation": {
+      "anomalous_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "device": "mps",
+      "dtype": "torch.float32",
+      "method": "last_token_contrast_v3",
+      "num_layers": 30,
+      "verdict": "ACTIVATION_DRIFT_DETECTED"
+    },
+    "aggregate_score_available": false,
+    "largest_matrix": {
+      "classification": "MATRIX_BUDGET",
+      "effective_rank_95": null,
+      "effective_rank_99": null,
+      "frobenius_norm_diff": null,
+      "relative_diff": null,
+      "shape": [
+        49152,
+        576
+      ],
+      "spectral_method": null,
+      "top1_energy_ratio": null,
+      "top4_energy_ratio": null
+    },
+    "limit_mib": 256,
+    "network_requests": 0,
+    "peak_process_rss_bytes": 114573312,
+    "scan_status": "partial",
+    "stream_large_matrices": false,
+    "streamed_tensors": 0,
+    "weight_coverage": {
+      "planned": 4,
+      "skipped": 1,
+      "valid": 3
+    },
+    "weights": {
+      "above_rank_threshold_count": 210,
+      "baseline_digest": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+      "hashed_bytes": 538060032,
+      "low_rank_count": 0,
+      "modified_count": 272,
+      "numeric_tensors": 271,
+      "skipped_numeric_count": 1,
+      "target_digest": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+      "total_bytes": 538060032,
+      "total_tensors": 272
+    }
+  },
+  "engine-container": {
+    "activation": {
+      "anomalous_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "method": "last_token_contrast_v3",
+      "num_layers": 30,
+      "verdict": "ACTIVATION_DRIFT_DETECTED"
+    },
+    "aggregate_score_available": true,
+    "largest_matrix": {
+      "classification": "HIGH_RANK_CHANGE",
+      "effective_rank_95": 499,
+      "effective_rank_99": 553,
+      "frobenius_norm_diff": 83.63084707957802,
+      "relative_diff": 0.11671756344008212,
+      "shape": [
+        49152,
+        576
+      ],
+      "spectral_method": "block_qr_svd",
+      "top1_energy_ratio": 0.012606,
+      "top4_energy_ratio": 0.029325
+    },
+    "limit_mib": 256,
+    "network_requests": 0,
+    "peak_process_rss_bytes": 229834752,
+    "scan_status": "completed",
+    "stream_large_matrices": true,
+    "streamed_tensors": 1,
+    "weight_coverage": {
+      "planned": 3,
+      "skipped": 0,
+      "valid": 3
+    },
+    "weights": {
+      "above_rank_threshold_count": 211,
+      "baseline_digest": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+      "hashed_bytes": 538060032,
+      "low_rank_count": 0,
+      "modified_count": 272,
+      "numeric_tensors": 272,
+      "skipped_numeric_count": 0,
+      "target_digest": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+      "total_bytes": 538060032,
+      "total_tensors": 272
+    }
+  },
+  "engine-cpu-float32": {
+    "activation": {
+      "anomalous_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "method": "last_token_contrast_v3",
+      "num_layers": 30,
+      "verdict": "ACTIVATION_DRIFT_DETECTED"
+    },
+    "aggregate_score_available": true,
+    "largest_matrix": {
+      "classification": "HIGH_RANK_CHANGE",
+      "effective_rank_95": 499,
+      "effective_rank_99": 553,
+      "frobenius_norm_diff": 83.63084707957802,
+      "relative_diff": 0.11671756344008212,
+      "shape": [
+        49152,
+        576
+      ],
+      "spectral_method": "block_qr_svd",
+      "top1_energy_ratio": 0.012606,
+      "top4_energy_ratio": 0.029325
+    },
+    "limit_mib": 256,
+    "network_requests": 0,
+    "peak_process_rss_bytes": 248397824,
+    "scan_status": "completed",
+    "stream_large_matrices": true,
+    "streamed_tensors": 1,
+    "weight_coverage": {
+      "planned": 3,
+      "skipped": 0,
+      "valid": 3
+    },
+    "weights": {
+      "above_rank_threshold_count": 211,
+      "baseline_digest": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+      "hashed_bytes": 538060032,
+      "low_rank_count": 0,
+      "modified_count": 272,
+      "numeric_tensors": 272,
+      "skipped_numeric_count": 0,
+      "target_digest": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+      "total_bytes": 538060032,
+      "total_tensors": 272
+    }
+  },
+  "engine-mps-float16": {
+    "activation": {
+      "anomalous_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "device": "mps",
+      "dtype": "torch.float16",
+      "method": "last_token_contrast_v3",
+      "num_layers": 30,
+      "verdict": "ACTIVATION_DRIFT_DETECTED"
+    },
+    "aggregate_score_available": true,
+    "largest_matrix": {
+      "classification": "HIGH_RANK_CHANGE",
+      "effective_rank_95": 499,
+      "effective_rank_99": 553,
+      "frobenius_norm_diff": 83.63084707957802,
+      "relative_diff": 0.11671756344008212,
+      "shape": [
+        49152,
+        576
+      ],
+      "spectral_method": "block_qr_svd",
+      "top1_energy_ratio": 0.012606,
+      "top4_energy_ratio": 0.029325
+    },
+    "limit_mib": 256,
+    "network_requests": 0,
+    "peak_process_rss_bytes": 239730688,
+    "scan_status": "completed",
+    "stream_large_matrices": true,
+    "streamed_tensors": 1,
+    "weight_coverage": {
+      "planned": 3,
+      "skipped": 0,
+      "valid": 3
+    },
+    "weights": {
+      "above_rank_threshold_count": 211,
+      "baseline_digest": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+      "hashed_bytes": 538060032,
+      "low_rank_count": 0,
+      "modified_count": 272,
+      "numeric_tensors": 272,
+      "skipped_numeric_count": 0,
+      "target_digest": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+      "total_bytes": 538060032,
+      "total_tensors": 272
+    }
+  },
+  "engine-mps-float32": {
+    "activation": {
+      "anomalous_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "device": "mps",
+      "dtype": "torch.float32",
+      "method": "last_token_contrast_v3",
+      "num_layers": 30,
+      "verdict": "ACTIVATION_DRIFT_DETECTED"
+    },
+    "aggregate_score_available": true,
+    "largest_matrix": {
+      "classification": "HIGH_RANK_CHANGE",
+      "effective_rank_95": 499,
+      "effective_rank_99": 553,
+      "frobenius_norm_diff": 83.63084707957802,
+      "relative_diff": 0.11671756344008212,
+      "shape": [
+        49152,
+        576
+      ],
+      "spectral_method": "block_qr_svd",
+      "top1_energy_ratio": 0.012606,
+      "top4_energy_ratio": 0.029325
+    },
+    "limit_mib": 256,
+    "network_requests": 0,
+    "peak_process_rss_bytes": 240680960,
+    "scan_status": "completed",
+    "stream_large_matrices": true,
+    "streamed_tensors": 1,
+    "weight_coverage": {
+      "planned": 3,
+      "skipped": 0,
+      "valid": 3
+    },
+    "weights": {
+      "above_rank_threshold_count": 211,
+      "baseline_digest": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+      "hashed_bytes": 538060032,
+      "low_rank_count": 0,
+      "modified_count": 272,
+      "numeric_tensors": 272,
+      "skipped_numeric_count": 0,
+      "target_digest": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+      "total_bytes": 538060032,
+      "total_tensors": 272
+    }
+  }
+}

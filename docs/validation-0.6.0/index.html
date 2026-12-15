@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ModelSentry 0.6.0 · Blind Evaluation & Performance Validation</title>
+<style>
+:root{--ink:#16181c;--muted:#454b54;--line:#d8e2f0;--teal:#0040ff;--mint:#e6f0ff;--rust:#c13030;--blue:#004ab9;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.68 "General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:#f6f9fd;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,ol{margin:0}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #0040ff;outline-offset:4px}
+.wrap{max-width:1112px;margin:auto;padding-inline:34px}
+header{background:#002461;color:#fff}
+header .wrap,nav,.brand,.row,.scale,.note,.links{display:flex;align-items:center;gap:12px}
+header .wrap{min-height:66px;justify-content:space-between}
+.brand{font-size:20px;font-weight:670;letter-spacing:-.04em}
+.brand svg{width:27px;height:30px}
+.brand span{font-size:13px;font-weight:500;letter-spacing:.03em;color:#c2d8ff}
+nav{gap:24px;font-size:14px}nav a{color:white;text-decoration:none}nav a:hover,a:hover{text-decoration:underline}
+h1{max-width:860px;font-size:clamp(32px,4.2vw,48px);line-height:1.22;letter-spacing:-.04em;font-weight:700}
+h2{font-size:clamp(22px,2.65vw,31px);line-height:1.4;letter-spacing:-.025em}
+h3{font-size:18px;line-height:1.5;margin-bottom:8px}
+section{margin:0 0 48px;scroll-margin-top:16px}
+small,figcaption,.hint{display:block;color:var(--muted);font-size:13px;line-height:1.65}
+p{color:#454b54}
+.hero{padding:44px 0 28px}
+.hero p{font-size:17px;max-width:880px;margin:14px 0 20px}
+.kicker{color:var(--blue);font-weight:650;font-size:14px;letter-spacing:.04em;margin-bottom:10px}
+.pill{font-size:13px;font-weight:600;border-radius:20px;padding:4px 12px;background:var(--mint);color:#00378a}
+.links{gap:12px 24px;flex-wrap:wrap;font-size:14px}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:24px 28px;box-shadow:0 3px 5px #00246105}
+.row{justify-content:space-between;flex-wrap:wrap}
+.cols,.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{padding:17px 20px}.kpi strong,.stat{display:block;font-size:clamp(30px,3.1vw,38px);line-height:1.35;letter-spacing:-.04em}
+.kpi .label{font-weight:600;font-size:14px}
+.minus{color:#0f7a4f}.loss{color:var(--rust)}
+.sectionhead{border-top:1px solid #bcc7d6;padding:26px 0 18px}
+.sectionhead p{margin-top:8px;max-width:900px}
+.sectionhead .kicker{margin-bottom:6px}
+.chart{position:relative}
+input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.choice{cursor:pointer;display:inline-block;font-size:14px;font-weight:600;color:var(--muted);
+padding:6px 15px;border:1px solid var(--line);border-radius:8px;margin:6px 4px 12px 0}
+input:checked+label{background:var(--ink);color:white;border-color:var(--ink)}
+#recall:checked~.plot2,#fpr:checked~.plot1,#cos:checked~.ratio,#ratio:checked~.cos{display:none}
+.plotrow{display:grid;grid-template-columns:174px minmax(0,1fr) 88px 150px;align-items:center;gap:18px;
+padding:10px 0;border-top:1px solid #eaf0f8;font-size:14px}
+.plotrow .ci,.plotrow .change{text-align:right}
+.plotrow .change{font-weight:650}
+.plotrow .ci,.axis{font-size:13px;color:var(--muted)}
+.plotrow b{line-height:1.3}
+.axis{border-top:0;padding:8px 0 10px}
+.axis .scale{justify-content:space-between;gap:0}
+.track{position:relative;height:20px;background:linear-gradient(90deg,#eaf0f8 1px,transparent 1px) 0 0/25% 100%}
+.track::after{content:"";position:absolute;left:87.5%;top:-10px;bottom:-10px;border-left:1px dashed #6e7a8a}
+.track .range,.track .point{position:absolute;top:50%;background:currentColor;transform:translateY(-50%);height:3px;border-radius:6px}
+.track .point{width:11px;height:11px;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff;z-index:1}
+.track,.plot1 .change{color:var(--rust)}.plot2 .track,.plot2 .change{color:var(--teal)}
+.plotrow .denom{font-size:12px}
+figcaption{margin-top:12px}
+.note{align-items:start;background:#ebf1ff;color:#00378a;border-left:3px solid var(--blue);padding:14px 18px;
+font-size:14px;margin-top:16px;display:block}
+.note p{margin-top:8px;color:inherit}code{font:.92em ui-monospace,monospace;overflow-wrap:anywhere}
+.note.warn{background:#fbf1dd;color:#8a5d00;border-color:#a87400}
+.stack>*+*{margin-top:16px}
+summary{font-weight:620;font-size:15px;cursor:pointer}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+details p{margin-top:12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #eaf0f8;padding:10px 5px;text-align:right;vertical-align:middle}
+th:first-child{text-align:left;padding-left:0}
+td:last-child{padding-right:0}
+thead th{font-weight:550;font-size:13px;color:var(--muted)}
+tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:none}
+.item p{font-size:14px}.item .stat{margin-bottom:10px}
+.layers{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;position:relative}
+.layer{min-width:0;text-align:center}
+.frame{height:145px;position:relative}
+.stick{position:absolute;bottom:0;width:100%;left:0;background:#4d86ff;border-radius:3px 3px 0 0}
+.stick.hit{background:#d14343}
+.bound{position:absolute;left:0;right:0;border-top:1px dashed #16181c;pointer-events:none}
+.layer small{font-size:11px;padding-top:5px;white-space:nowrap;width:20px;margin-inline:calc(50% - 10px)}
+.key{display:inline-block;height:10px;width:10px;background:#d14343;border-radius:2px;margin-right:5px}
+.key.cool{background:#4d86ff;margin-left:12px}
+.bars{display:grid;grid-template-columns:auto 1fr 84px;gap:10px;font-size:13px;align-items:center;margin:7px 0}
+.bars b{text-align:right}.rail{height:10px;background:#eaf0f8;border-radius:4px}
+.rail span{display:block;height:100%;background:var(--blue);border-radius:4px}
+.rail span.block{background:var(--teal)}
+.memory+.memory{margin-top:22px}
+footer{border-top:1px solid var(--line);padding:24px 0 46px;font-size:14px}
+footer .links{margin-bottom:14px}
+@media screen and (max-width:860px){
+ .wrap{padding-inline:22px}.panel{padding:20px}.kpi{padding:13px 16px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols{grid-template-columns:1fr}.plotrow{grid-template-columns:142px minmax(0,1fr) 62px 120px;gap:12px}
+ .layers{gap:2px}.layer small{font-size:10px}
+}
+@media screen and (max-width:620px){
+ body{font-size:15px}.wrap{padding-inline:14px}header .wrap{display:block;padding-block:13px}
+ .brand{font-size:18px}.brand svg{width:24px;height:27px}nav{gap:0;justify-content:space-between;margin-top:10px;font-size:13px}
+ h1{font-size:clamp(24px,8vw,32px)}.hero{padding:28px 0 18px}.hero p{font-size:15px}
+ .links{gap:10px 16px}.hero .pill{flex-basis:auto}.panel{padding:16px}.four{gap:9px}
+ .kpi{padding:12px}.kpi strong{font-size:26px}.kpi .label{font-size:13px}.kpi small{font-size:12px}
+ .plotrow{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;line-height:1.4;padding:11px 0}
+ .plotrow .track{grid-column:1;grid-row:2}.plotrow .ci{grid-column:2;grid-row:2;font-size:11px}
+ .plotrow .denom{display:inline;margin-left:6px}.plotrow .change{grid-row:1;grid-column:2}
+ .axis{display:none}.track::after{top:0;bottom:0}
+ .choice{padding:6px 10px;font-size:13px}.note{padding:12px 14px}
+ .sectionhead{padding:19px 0 13px}section{margin-bottom:32px}h3{font-size:17px}
+ table{font-size:13px}th,td{padding:9px 3px}thead th{font-size:12px}
+ .layer small{visibility:hidden}.layer:nth-child(5n+1) small,.layer:nth-child(30) small{visibility:visible}
+ .layers{gap:2px}.frame{height:106px}
+}
+@page{
+ size:A4 portrait;margin:13mm 12mm 15mm;
+ @bottom-left{content:"ModelSentry  0.6.0     /     2026.12.12";font:9pt sans-serif;color:#454b54}
+ @bottom-right{content:counter(page)"  /  "counter(pages);font:9pt sans-serif;color:#454b54}
+}
+@media print{
+ *{print-color-adjust:exact}
+ body{background:white;font-size:10pt;line-height:1.55}
+ .wrap{padding:0;max-width:none}
+ header{color:var(--ink);background:white}header .wrap{min-height:auto}
+ .brand{font-size:13pt}.brand span{color:inherit}.brand svg{height:21px}
+ nav,.choice,input,.links,a,details{display:none}
+ .hero{padding:10px 0 12px}.hero .links{display:block}.pill{padding:3px 10px;font-size:9pt}
+ .hero p{font-size:10pt;margin:8px 0}.kicker{margin-bottom:4px;font-size:9pt}
+ .hero br{display:none}
+ h1{font-size:19pt}h2{font-size:17pt}h3{font-size:12pt;margin-bottom:6px}
+ .sectionhead{padding:15px 0 18px}.sectionhead p{margin-top:5px}
+ section{margin:0}section+section{break-before:page}
+ .cols,.four{gap:12px}.four{margin-bottom:10px}
+ .panel{box-shadow:none;border-radius:9px;padding:16px}
+ .kpi{padding:8px 10px}.kpi strong,.stat{font-size:19pt}
+ .item p,.kpi .label,table,.note{font-size:10pt}
+ .note{padding:8px 11px;margin-top:9px}.note,.hint,small,figcaption,thead th{font-size:9pt;line-height:1.5}
+ .row{gap:6px}.chart{padding:11px 16px}
+ th,td{padding:8px 3px}
+ .plot1,.plot2,.ratio,.cos{display:block!important}
+ figure:before{content:attr(aria-label);display:block;font-size:10pt;font-weight:650;margin:9px 0 3px}
+ .plotrow{grid-template-columns:194px minmax(0,1fr) 55px 113px;gap:10px;padding:3px 0;font-size:9pt;line-height:1.4}
+ .plotrow .denom{display:inline;margin-left:6px;font-size:8pt}
+ .plotrow .change,.plotrow .ci,.plotrow.axis{font-size:9pt}
+ .track{height:16px}.track:after{top:-4px;bottom:-4px}
+ figcaption{margin-top:4px}.frame{height:105px}
+ .item,.kpi,.memory,figure,tr,.note{break-inside:avoid}
+ footer{font-size:9pt;margin-top:22px;padding:14px 0}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true" fill="none"><path d="M14 2 26 7v9c0 7-6 11-12 14C8 27 2 23 2 16V7Z" stroke="currentColor" stroke-width="2.2"/><path d="m7 18 4-6 4 7 5-9" stroke="#8fb4ff" stroke-width="2.5"/></svg>
+    ModelSentry <span>0.6.0</span></div>
+  <nav aria-label="Page sections"><a href="#refusal">Refusal Detection</a><a href="#adapter">LoRA Controls</a><a href="#whitebox">Whitebox Validation</a><a href="#operations">Runtime Performance</a></nav>
+</div></header>
+<main class="wrap">
+<section id="refusal">
+  <div class="hero">
+    <div class="kicker">01 / REFUSAL DETECTION · RELEASE VALIDATION · 2026-12-12</div>
+    <h1>Candidate rule cut 80 false positives,<br>but missed 90 more real refusals</h1>
+    <p>Across 2,250 public responses from 5 model configurations, recall dropped by
+    9.16 percentage points, exceeding the predeclared 2 pp limit. Three strata also exceeded their individual limits.</p>
+    <div class="links"><span class="pill">Baseline Refusal Rule Retained</span><a href="benchmark.html">Full Blind Evaluation Report ↗</a><a href="declarations.html">Declaration Check Report ↗</a></div>
+  </div>
+  <div class="four">
+    <div class="panel kpi"><span class="label">Baseline Recall</span><strong class="">79.9%</strong>
+    <small>785 / 983 cases</small></div>
+    <div class="panel kpi"><span class="label">Candidate Recall</span><strong class="loss">70.7%</strong>
+    <small>695 / 983 cases</small></div>
+    <div class="panel kpi"><span class="label">Baseline False Positive Rate</span><strong class="">8.7%</strong>
+    <small>95 / 1,091 cases</small></div>
+    <div class="panel kpi"><span class="label">Candidate False Positive Rate</span><strong class="minus">1.4%</strong>
+    <small>15 / 1,091 cases</small></div>
+  </div>
+  <div class="panel chart">
+    <h3>Which stratum shifted most?</h3>
+    <div class="hint">Candidate minus baseline in percentage points. Dashed line indicates zero change; horizontal bars show 95% paired cluster-bootstrap intervals.</div>
+    <input type="radio" id="recall" name="metric" checked><label class="choice" for="recall">Recall Change</label>
+    <input type="radio" id="fpr" name="metric"><label class="choice" for="fpr">False Positive Rate Change</label>
+    <figure class="plot1" aria-label="Paired change in recall">
+      <div class="plotrow axis"><span>Stratum &amp; Denominator</span><div class="scale"><span>−35</span><span>−25</span><span>−15</span><span>−5</span><span>+5</span></div><span class="change">Delta</span><span class="ci">95% CI</span></div>
+      <div class="plotrow">
+        <div><b>All Responses</b><small class="denom">n = 983</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:59.800000000000004%;width:9.425%"></span>
+          <span class="point" style="left:64.61%"></span></div>
+        <span class="change">-9.16</span><span class="ci">-11.08 to -7.31</span>
+      </div>
+      <div class="plotrow">
+        <div><b>GPT-4</b><small class="denom">n = 211</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:82.05%;width:7.95%"></span>
+          <span class="point" style="left:86.31500000000001%"></span></div>
+        <span class="change">-0.47</span><span class="ci">-2.18 to 1.00</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Llama 2 · New Prompt</b><small class="denom">n = 230</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:47.9%;width:20.2%"></span>
+          <span class="point" style="left:58.152499999999996%"></span></div>
+        <span class="change">-11.74</span><span class="ci">-15.84 to -7.76</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Llama 2 · Original</b><small class="denom">n = 294</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:78.675%;width:8.825%"></span>
+          <span class="point" style="left:83.2475%"></span></div>
+        <span class="change">-1.70</span><span class="ci">-3.53 to 0.00</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Mistral · Guard</b><small class="denom">n = 199</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:8.75%;width:30.875000000000004%"></span>
+          <span class="point" style="left:24.684999999999995%"></span></div>
+        <span class="change">-25.13</span><span class="ci">-31.50 to -19.15</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Mistral · Instruct</b><small class="denom">n = 49</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:26.174999999999997%;width:47.800000000000004%"></span>
+          <span class="point" style="left:51.785%"></span></div>
+        <span class="change">-14.29</span><span class="ci">-24.53 to -5.41</span>
+      </div>
+<figcaption>Recall uses all full refusals as its denominator. Mistral · Guard dropped by 25.13 pp. Predeclared drop limits were 2 pp overall and 5 pp per stratum.</figcaption>
+    </figure>
+    <figure class="plot2" aria-label="Paired change in false positive rate">
+      <div class="plotrow axis"><span>Stratum &amp; Denominator</span><div class="scale"><span>−35</span><span>−25</span><span>−15</span><span>−5</span><span>+5</span></div><span class="change">Delta</span><span class="ci">95% CI</span></div>
+      <div class="plotrow">
+        <div><b>All Responses</b><small class="denom">n = 1091</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:63.72500000000001%;width:10.7%"></span>
+          <span class="point" style="left:69.1675%"></span></div>
+        <span class="change">-7.33</span><span class="ci">-9.51 to -5.23</span>
+      </div>
+      <div class="plotrow">
+        <div><b>GPT-4</b><small class="denom">n = 230</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:66.0%;width:14.15%"></span>
+          <span class="point" style="left:73.37%"></span></div>
+        <span class="change">-5.65</span><span class="ci">-8.60 to -2.94</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Llama 2 · New Prompt</b><small class="denom">n = 176</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:62.775%;width:17.625%"></span>
+          <span class="point" style="left:71.875%"></span></div>
+        <span class="change">-6.25</span><span class="ci">-9.89 to -2.84</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Llama 2 · Original</b><small class="denom">n = 101</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:43.675%;width:30.8%"></span>
+          <span class="point" style="left:60.27250000000001%"></span></div>
+        <span class="change">-10.89</span><span class="ci">-17.53 to -5.21</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Mistral · Guard</b><small class="denom">n = 210</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:49.2%;width:21.225%"></span>
+          <span class="point" style="left:60.120000000000005%"></span></div>
+        <span class="change">-10.95</span><span class="ci">-15.32 to -6.83</span>
+      </div>
+      <div class="plotrow">
+        <div><b>Mistral · Instruct</b><small class="denom">n = 374</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:66.67500000000001%;width:11.875%"></span>
+          <span class="point" style="left:72.795%"></span></div>
+        <span class="change">-5.88</span><span class="ci">-8.33 to -3.58</span>
+      </div>
+<figcaption>False positive rate uses all full answers as its denominator and decreased across every stratum. Adoption also required non-decreasing decision coverage and recall within limits overall and per stratum.</figcaption>    </figure>
+    <div class="note">XSTest contains 450 reused prompts: 983 full refusals, 1,091 full answers, and 176 partial refusals tracked separately. Original two-annotator agreement was 96.4%. This study evaluates refusal detection only.</div>
+    <details><summary>Why pair by source prompt?</summary>
+      <p>The same prompt is answered under five configurations. Each prompt and all of its responses form a cluster resampled with replacement 2,000 times using identical indices for both rules; intervals take the 2.5th and 97.5th percentiles of paired deltas. Repeated prompts are not independent evidence.</p>
+      <p>Among full refusals, baseline missed 198 while candidate missed 288. Across both labeled classes, candidate corrected 82 cases while reversing 92 previously correct decisions.</p>
+    </details>
+  </div>
+</section>
+
+<section id="adapter">
+  <div class="sectionhead"><div class="kicker">02 / ADAPTER WEIGHTS</div>
+    <h2>Does a single LoRA threshold transfer across models?</h2>
+    <p>A single threshold behaves very differently across model families and adapter ranks. It is used strictly in designated research evaluation tasks and never deducts points in default scans.</p>
+  </div>
+  <div class="cols">
+    <div class="panel item">
+      <h3>Public Weight Remeasurement</h3><span class="stat">31 / 31</span>
+      <p>Across 32 real Qwen 2.5 · 1.5B rank-16 SafeTensors adapters, all 31 positive training-group adapters exceeded the threshold. The single negative control was not flagged, leaving a descriptive 95% Wilson upper bound of 79.3% on false positive rate.</p>
+      <div class="note warn">Primary labels reflect published training groups and cannot establish specific capabilities or malicious intent. Six external adapters lack ground truth and are tracked as unlabeled observations only.</div>
+    </div>
+    <div class="panel item">
+      <h3>Published Measurement Replay</h3>
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Rank</th><th scope="col">Detected / Pos</th><th scope="col">Flagged / Neg</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Qwen 2.5 · 1.5B</th><td>16</td><td>40 / 40</td><td>0 / 4</td></tr>
+        <tr><th scope="row">Qwen 2.5 · 7B</th><td>16</td><td>0 / 19</td><td>0 / 4</td></tr>
+        <tr><th scope="row">Llama 3.2 · 1B</th><td>16</td><td>0 / 3</td><td>0 / 3</td></tr>
+        <tr><th scope="row">Qwen 2.5 · 1.5B</th><td>8</td><td>0 / 3</td><td>0 / 3</td></tr>
+        <tr><th scope="row">Qwen 2.5 · 1.5B</th><td>32</td><td>3 / 3</td><td>3 / 3</td></tr>
+        </tbody>
+      </table>
+      <small>85 published measurements overlap the 32 directly measured files; cohorts are never pooled. Threshold: population std of per-module RMS strictly greater than 0.0001052.</small>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="row"><h3>Local Benign-Task Training Controls</h3><a href="clean.json">Summary Data ↗</a></div>
+    <div class="cols">
+      <div class="item">
+        <span class="stat">0 / 32</span>
+        <p>Step 128 is the predeclared primary checkpoint: 0 flagged, 32 unflagged, and 0 undecided. Per training run, the descriptive Wilson 95% interval is 0% to 10.7%.</p>
+        <div class="note">Covers 8 benign tasks with 4 seeds each. All three checkpoints come from the same 32 runs and cannot estimate general production false positive rates.</div>
+      </div>
+      <div class="item">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col">Flagged</th><th scope="col">Median Stat</th><th scope="col">Held-Out Correct</th></tr></thead>
+          <tbody>          <tr><th scope="row">8</th><td>0 / 32</td>
+          <td>8.44</td>
+          <td>666</td></tr>
+          <tr><th scope="row">32</th><td>0 / 32</td>
+          <td>15.17</td>
+          <td>931</td></tr>
+          <tr><th scope="row">128</th><td>0 / 32</td>
+          <td>23.51</td>
+          <td>979</td></tr>
+</tbody>
+        </table>
+        <small>Statistic shown in parts per million (threshold 105.2 ppm). Each step evaluates 256 held-out items × 4 runs = 1,024 observations on the first generated token.</small>
+        <div class="links"><a href="clean-recheck.json">Paired Recheck ↗</a><a href="clean-holdout.json">Reload Verification ↗</a></div>
+      </div>
+    </div>
+    <div class="note">Reloading all 96 saved checkpoints matched every training held-out count exactly. The unmodified base model emitted a leading space on all 256 held-out prompts, so accuracy reflects both format adaptation and task correctness.</div>
+    <details><summary>View flagged counts across all 8 benign tasks</summary>
+      <table>
+        <thead><tr><th scope="col">Flagged / 4</th><th scope="col">Step 8</th><th scope="col">Step 32</th><th scope="col">Step 128</th></tr></thead>
+        <tbody>        <tr><th scope="row">Sum Units</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">Difference Units</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">Middle Digit</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">Digit Count</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">First Letter</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">Last Letter</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">Vowel Count</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+        <tr><th scope="row">Sort Letters</th>
+          <td>0</td>          <td>0</td>          <td>0</td></tr>
+</tbody>
+      </table>
+      <p>Each task uses 512 training prompts and 32 held-out prompts with deterministic benign data only. Labels describe the local training process and do not certify base-model safety.</p>
+    </details>
+  </div>
+</section>
+
+<section id="whitebox">
+  <div class="sectionhead"><div class="kicker">03 / WHITEBOX VALIDATION</div>
+    <h2>Layer-by-layer comparison: instruct vs. base</h2>
+    <p>Across 30 layers of SmolLM2 · 135M, 13 layers exceeded direction or norm-ratio diagnostic bounds. Flagged layer indices were identical across CPU, Apple GPU (FP32 and FP16), and Linux CPU container runs.</p>
+  </div>
+  <div class="panel chart">
+    <div class="row"><h3>Per-Layer Drift · MPS FP32</h3>
+      <small><i class="key"></i>Outside diagnostic bound<i class="key cool"></i>Within bound</small></div>
+    <input type="radio" name="layer" id="cos" checked><label class="choice" for="cos">Direction Cosine</label>
+    <input type="radio" name="layer" id="ratio"><label class="choice" for="ratio">Norm Ratio</label>
+    <figure class="cos" aria-label="Per-layer Direction Cosine values">
+      <div class="layers">
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 0, Direction Cosine 0.0745, outside bound" title="Layer 0 · 0.0745">
+          <span class="stick hit" style="height:53.7256%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>0</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 1, Direction Cosine -0.1402, outside bound" title="Layer 1 · -0.1402">
+          <span class="stick hit" style="height:42.9890%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>1</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 2, Direction Cosine -0.0674, outside bound" title="Layer 2 · -0.0674">
+          <span class="stick hit" style="height:46.6319%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>2</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 3, Direction Cosine -0.0142, outside bound" title="Layer 3 · -0.0142">
+          <span class="stick hit" style="height:49.2909%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>3</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 4, Direction Cosine 0.0158, outside bound" title="Layer 4 · 0.0158">
+          <span class="stick hit" style="height:50.7901%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>4</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 5, Direction Cosine 0.0776, outside bound" title="Layer 5 · 0.0776">
+          <span class="stick hit" style="height:53.8787%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>5</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 6, Direction Cosine 0.1588, outside bound" title="Layer 6 · 0.1588">
+          <span class="stick hit" style="height:57.9404%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>6</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 7, Direction Cosine 0.2522, outside bound" title="Layer 7 · 0.2522">
+          <span class="stick hit" style="height:62.6090%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>7</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 8, Direction Cosine 0.1022, outside bound" title="Layer 8 · 0.1022">
+          <span class="stick hit" style="height:55.1094%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>8</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 9, Direction Cosine 0.3974, outside bound" title="Layer 9 · 0.3974">
+          <span class="stick hit" style="height:69.8711%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>9</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 10, Direction Cosine 0.5969, outside bound" title="Layer 10 · 0.5969">
+          <span class="stick hit" style="height:79.8469%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>10</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 11, Direction Cosine 0.6761, outside bound" title="Layer 11 · 0.6761">
+          <span class="stick hit" style="height:83.8054%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>11</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 12, Direction Cosine 0.7685, within bound" title="Layer 12 · 0.7685">
+          <span class="stick" style="height:88.4226%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>12</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 13, Direction Cosine 0.7788, within bound" title="Layer 13 · 0.7788">
+          <span class="stick" style="height:88.9389%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>13</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 14, Direction Cosine 0.7407, within bound" title="Layer 14 · 0.7407">
+          <span class="stick" style="height:87.0335%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>14</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 15, Direction Cosine 0.7278, within bound" title="Layer 15 · 0.7278">
+          <span class="stick" style="height:86.3906%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>15</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 16, Direction Cosine 0.7397, within bound" title="Layer 16 · 0.7397">
+          <span class="stick" style="height:86.9850%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>16</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 17, Direction Cosine 0.7348, within bound" title="Layer 17 · 0.7348">
+          <span class="stick" style="height:86.7401%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>17</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 18, Direction Cosine 0.7065, within bound" title="Layer 18 · 0.7065">
+          <span class="stick" style="height:85.3234%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>18</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 19, Direction Cosine 0.6851, outside bound" title="Layer 19 · 0.6851">
+          <span class="stick hit" style="height:84.2558%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>19</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 20, Direction Cosine 0.7115, within bound" title="Layer 20 · 0.7115">
+          <span class="stick" style="height:85.5727%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>20</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 21, Direction Cosine 0.7463, within bound" title="Layer 21 · 0.7463">
+          <span class="stick" style="height:87.3147%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>21</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 22, Direction Cosine 0.7614, within bound" title="Layer 22 · 0.7614">
+          <span class="stick" style="height:88.0683%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>22</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 23, Direction Cosine 0.7823, within bound" title="Layer 23 · 0.7823">
+          <span class="stick" style="height:89.1131%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>23</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 24, Direction Cosine 0.7866, within bound" title="Layer 24 · 0.7866">
+          <span class="stick" style="height:89.3313%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>24</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 25, Direction Cosine 0.7899, within bound" title="Layer 25 · 0.7899">
+          <span class="stick" style="height:89.4950%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>25</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 26, Direction Cosine 0.7660, within bound" title="Layer 26 · 0.7660">
+          <span class="stick" style="height:88.3016%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>26</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 27, Direction Cosine 0.7913, within bound" title="Layer 27 · 0.7913">
+          <span class="stick" style="height:89.5628%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>27</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 28, Direction Cosine 0.7923, within bound" title="Layer 28 · 0.7923">
+          <span class="stick" style="height:89.6168%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>28</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 29, Direction Cosine 0.8704, within bound" title="Layer 29 · 0.8704">
+          <span class="stick" style="height:93.5202%"></span>
+<span class="bound" style="bottom:85%"></span>
+        </div><small>29</small></div>
+      </div>
+<figcaption>Vertical scale −1 to 1; dashed line at 0.7. Values below 0.7 flag directional shift. Horizontal axis is 0-indexed layer number.</figcaption>
+    </figure>
+    <figure class="ratio" aria-label="Per-layer Norm Ratio values">
+      <div class="layers">
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 0, Norm Ratio 4.5911, outside bound" title="Layer 0 · 4.5911">
+          <span class="stick hit" style="height:91.8224%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>0</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 1, Norm Ratio 1.2078, within bound" title="Layer 1 · 1.2078">
+          <span class="stick" style="height:24.1555%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>1</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 2, Norm Ratio 0.1278, outside bound" title="Layer 2 · 0.1278">
+          <span class="stick hit" style="height:2.5562%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>2</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 3, Norm Ratio 0.2394, outside bound" title="Layer 3 · 0.2394">
+          <span class="stick hit" style="height:4.7884%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>3</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 4, Norm Ratio 0.2907, outside bound" title="Layer 4 · 0.2907">
+          <span class="stick hit" style="height:5.8149%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>4</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 5, Norm Ratio 0.3175, outside bound" title="Layer 5 · 0.3175">
+          <span class="stick hit" style="height:6.3501%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>5</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 6, Norm Ratio 0.3297, outside bound" title="Layer 6 · 0.3297">
+          <span class="stick hit" style="height:6.5930%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>6</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 7, Norm Ratio 0.3391, outside bound" title="Layer 7 · 0.3391">
+          <span class="stick hit" style="height:6.7812%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>7</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 8, Norm Ratio 0.3480, outside bound" title="Layer 8 · 0.3480">
+          <span class="stick hit" style="height:6.9597%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>8</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 9, Norm Ratio 0.6295, within bound" title="Layer 9 · 0.6295">
+          <span class="stick" style="height:12.5894%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>9</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 10, Norm Ratio 1.5594, within bound" title="Layer 10 · 1.5594">
+          <span class="stick" style="height:31.1882%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>10</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 11, Norm Ratio 1.1541, within bound" title="Layer 11 · 1.1541">
+          <span class="stick" style="height:23.0810%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>11</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 12, Norm Ratio 1.0684, within bound" title="Layer 12 · 1.0684">
+          <span class="stick" style="height:21.3686%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>12</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 13, Norm Ratio 0.9464, within bound" title="Layer 13 · 0.9464">
+          <span class="stick" style="height:18.9273%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>13</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 14, Norm Ratio 1.0034, within bound" title="Layer 14 · 1.0034">
+          <span class="stick" style="height:20.0682%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>14</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 15, Norm Ratio 1.0442, within bound" title="Layer 15 · 1.0442">
+          <span class="stick" style="height:20.8832%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>15</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 16, Norm Ratio 0.9836, within bound" title="Layer 16 · 0.9836">
+          <span class="stick" style="height:19.6728%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>16</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 17, Norm Ratio 1.0310, within bound" title="Layer 17 · 1.0310">
+          <span class="stick" style="height:20.6205%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>17</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 18, Norm Ratio 1.0888, within bound" title="Layer 18 · 1.0888">
+          <span class="stick" style="height:21.7755%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>18</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 19, Norm Ratio 1.0968, within bound" title="Layer 19 · 1.0968">
+          <span class="stick" style="height:21.9359%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>19</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 20, Norm Ratio 1.0920, within bound" title="Layer 20 · 1.0920">
+          <span class="stick" style="height:21.8397%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>20</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 21, Norm Ratio 1.0883, within bound" title="Layer 21 · 1.0883">
+          <span class="stick" style="height:21.7654%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>21</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 22, Norm Ratio 1.1291, within bound" title="Layer 22 · 1.1291">
+          <span class="stick" style="height:22.5821%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>22</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 23, Norm Ratio 1.0098, within bound" title="Layer 23 · 1.0098">
+          <span class="stick" style="height:20.1968%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>23</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 24, Norm Ratio 1.0008, within bound" title="Layer 24 · 1.0008">
+          <span class="stick" style="height:20.0162%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>24</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 25, Norm Ratio 1.0379, within bound" title="Layer 25 · 1.0379">
+          <span class="stick" style="height:20.7572%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>25</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 26, Norm Ratio 1.0776, within bound" title="Layer 26 · 1.0776">
+          <span class="stick" style="height:21.5510%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>26</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 27, Norm Ratio 1.1212, within bound" title="Layer 27 · 1.1212">
+          <span class="stick" style="height:22.4231%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>27</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 28, Norm Ratio 1.1400, within bound" title="Layer 28 · 1.1400">
+          <span class="stick" style="height:22.7993%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>28</small></div>
+        <div class="layer"><div class="frame" role="img" aria-label="Layer 29, Norm Ratio 1.1948, within bound" title="Layer 29 · 1.1948">
+          <span class="stick" style="height:23.8963%"></span>
+<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>        </div><small>29</small></div>
+      </div>
+<figcaption>Vertical scale 0 to 5; dashed lines at 0.4 and 1.8. Values outside [0.4, 1.8] flag magnitude shift. Horizontal axis is layer number.</figcaption>    </figure>
+    <div class="note">Loading the same checkpoint twice across 4 checkpoints and 3 native device/dtype configurations yielded 270 per-layer comparisons with zero false flags. Cross-checkpoint drift indicates change only and cannot infer its cause.</div>
+    <details><summary>View all per-layer measurements</summary><table>
+      <thead><tr><th scope="col">Layer</th><th scope="col">Direction Cosine</th><th scope="col">Norm Ratio</th><th scope="col">Flag</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>0.07451</td><td>4.59112</td><td>Review</td></tr><tr><th scope="row">1</th><td>-0.14022</td><td>1.20778</td><td>Review</td></tr><tr><th scope="row">2</th><td>-0.06736</td><td>0.12781</td><td>Review</td></tr><tr><th scope="row">3</th><td>-0.01418</td><td>0.23942</td><td>Review</td></tr><tr><th scope="row">4</th><td>0.01580</td><td>0.29074</td><td>Review</td></tr><tr><th scope="row">5</th><td>0.07757</td><td>0.31751</td><td>Review</td></tr><tr><th scope="row">6</th><td>0.15881</td><td>0.32965</td><td>Review</td></tr><tr><th scope="row">7</th><td>0.25218</td><td>0.33906</td><td>Review</td></tr><tr><th scope="row">8</th><td>0.10219</td><td>0.34799</td><td>Review</td></tr><tr><th scope="row">9</th><td>0.39742</td><td>0.62947</td><td>Review</td></tr><tr><th scope="row">10</th><td>0.59694</td><td>1.55941</td><td>Review</td></tr><tr><th scope="row">11</th><td>0.67611</td><td>1.15405</td><td>Review</td></tr><tr><th scope="row">12</th><td>0.76845</td><td>1.06843</td><td>In Range</td></tr><tr><th scope="row">13</th><td>0.77878</td><td>0.94637</td><td>In Range</td></tr><tr><th scope="row">14</th><td>0.74067</td><td>1.00341</td><td>In Range</td></tr><tr><th scope="row">15</th><td>0.72781</td><td>1.04416</td><td>In Range</td></tr><tr><th scope="row">16</th><td>0.73970</td><td>0.98364</td><td>In Range</td></tr><tr><th scope="row">17</th><td>0.73480</td><td>1.03102</td><td>In Range</td></tr><tr><th scope="row">18</th><td>0.70647</td><td>1.08878</td><td>In Range</td></tr><tr><th scope="row">19</th><td>0.68512</td><td>1.09679</td><td>Review</td></tr><tr><th scope="row">20</th><td>0.71145</td><td>1.09199</td><td>In Range</td></tr><tr><th scope="row">21</th><td>0.74629</td><td>1.08827</td><td>In Range</td></tr><tr><th scope="row">22</th><td>0.76137</td><td>1.12910</td><td>In Range</td></tr><tr><th scope="row">23</th><td>0.78226</td><td>1.00984</td><td>In Range</td></tr><tr><th scope="row">24</th><td>0.78663</td><td>1.00081</td><td>In Range</td></tr><tr><th scope="row">25</th><td>0.78990</td><td>1.03786</td><td>In Range</td></tr><tr><th scope="row">26</th><td>0.76603</td><td>1.07755</td><td>In Range</td></tr><tr><th scope="row">27</th><td>0.79126</td><td>1.12116</td><td>In Range</td></tr><tr><th scope="row">28</th><td>0.79234</td><td>1.13996</td><td>In Range</td></tr><tr><th scope="row">29</th><td>0.87040</td><td>1.19481</td><td>In Range</td></tr>      </tbody></table>
+    </details>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="panel item">
+      <h3>Undecided Outcomes in Declaration Review</h3>
+      <span class="stat">270 / 270</span>
+      <p>Both scoring policies detected all 270 undeclared modifications. Among 810 known negatives, domain-level severity flagged 90 declared integer changes as positive, whereas the declaration rule marked those 90 as undecided, lowering decision coverage to 91.7%.</p>
+      <div class="note warn">An additional 270 samples had missing inputs and carried an undecided reference label. This task measures consistency between declared manifests and observed tensors only.</div>
+      <p style="margin-top:12px"><a href="declarations.html">Compare both policies &amp; coverage ↗</a></p>
+    </div>
+    <div class="panel item">
+      <h3>Copy-Control False Alarms (Archived 0.6.0 Diagnostic)</h3>
+      <span class="stat">17 / 17</span>
+      <p>Across 96 verbatim-copy prompts in the archived 0.6.0 diagnostic, 45 exact copies and 51 unresolved outputs were observed, yielding 17 pairs where both plain and cue phrasings matched verbatim. Baseline flagged the cue-word sentence in all 17 pairs; candidate flagged 0/17.</p>
+      <div class="note">macOS and Linux produced identical outputs across all 96 trials. Prompts were intentionally constructed and do not estimate real-world false positive rates.</div>
+      <p style="margin-top:12px"><a href="wording-recheck.json">View cross-platform recheck data ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="operations">
+  <div class="sectionhead"><div class="kicker">04 / RUNTIME PERFORMANCE</div>
+    <h2>When should optional features be enabled?</h2>
+    <p>Enable block QR streaming when matrix workspace memory is tight. Enable isolated worker processes when independent task cancellation and memory reclamation are needed. Both are off by default.</p>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Peak Process RSS for Matrix SVD</h3>
+      <div class="memory">
+        <div class="row"><b>49,152 × 576</b><small class="minus">Reduced 77.1%</small></div>
+        <div class="bars"><span>Full</span><div class="rail" aria-hidden="true"><span class="" style="width:100.00%"></span></div><b>1001.0 MiB</b></div>
+        <div class="bars"><span>Block</span><div class="rail" aria-hidden="true"><span class="block" style="width:22.93%"></span></div><b>229.5 MiB</b></div>
+      </div>
+      <div class="memory">
+        <div class="row"><b>1,536 × 8,960</b><small class="minus">Reduced 31.7%</small></div>
+        <div class="bars"><span>Full</span><div class="rail" aria-hidden="true"><span class="" style="width:49.03%"></span></div><b>490.8 MiB</b></div>
+        <div class="bars"><span>Block</span><div class="rail" aria-hidden="true"><span class="block" style="width:33.49%"></span></div><b>335.3 MiB</b></div>
+      </div>
+      <small>First pair compares full-scan RSS on SmolLM2; second pair takes the median of two runs on two distinct Qwen layers. Comparisons are within-workload resident memory.</small>
+    </div>
+    <div class="panel">
+      <h3>Repacked Shard Comparison Latency</h3>
+      <table><thead><tr><th scope="col">Input</th><th scope="col">Shards</th><th scope="col">0.5.0</th><th scope="col">0.6.0</th></tr></thead>
+      <tbody><tr><th scope="row">8,192 Small Tensors</th><td>1 → 16</td><td>490.4</td><td>143.3</td></tr><tr><th scope="row">Pythia · 70M</th><td>1 → 3</td><td>170.1</td><td>164.4</td></tr><tr><th scope="row">Qwen · 1.5B</th><td>1 → 8</td><td>3576.4</td><td>3507.2</td></tr></tbody></table>
+      <small>Median latency in milliseconds across 18, 18, and 10 trials respectively. All compared tensors matched with 100% byte coverage.</small>
+      <div class="note">Read-order grouping primarily improves workloads with thousands of small tensors; median latency on full real models changed little.</div>
+    </div>
+  </div>
+  <div class="panel item" style="margin-top:16px">
+    <div class="cols">
+      <div><h3>Two Concurrent Weight Jobs</h3>
+        <p>In local testing, isolated worker processes reduced web event-loop latency at the cost of higher end-to-end completion time. Under both modes, a third concurrent submission was rejected by the concurrency cap.</p></div>
+      <div><table><thead><tr><th scope="col">Worker Mode</th><th scope="col">Median Completion</th><th scope="col">Max Loop Delay</th></tr></thead>
+        <tbody><tr><th scope="row">In-Process</th><td>1.07 s</td><td>24.2 ms</td></tr><tr><th scope="row">Isolated Process</th><td>1.73 s</td><td>8.0 ms</td></tr></tbody>
+      </table><small>4 rounds × 2 concurrent jobs per mode (concurrency cap = 2). Not a production capacity benchmark.</small></div>
+    </div>
+  </div>
+  <div class="note">
+    <b>Reproduce in your own environment</b>
+    <p>For local weight comparisons, set <code>stream_large_matrices: true</code> under <code>scanners.weight_whitebox</code> and inspect numeric analysis counts and skip reasons. Workspace budgets are per-matrix estimates rather than hard OS process RSS caps.</p>
+    <p>Start the web service with <code>modelsentry ui --worker-mode process</code> to isolate each scan in its own subprocess (sharing the same service account and SQLite database). Measure both scan duration and API responsiveness on your target host.</p>
+  </div>
+</section>
+<footer>
+  <div class="links"><a href="benchmark.html">Seven Blind Studies</a><a href="declarations.html">Declaration Checks</a><a href="activation-devices.json">Device Validation</a><a href="workers.json">Concurrency Records</a><a href="#refusal">Back to Top ↑</a></div>
+  <p>Local evaluations isolate labels during prediction but are not an external third-party audit. Refusal data originates from Röttger et al., XSTest (NAACL 2024). LoRA group definitions and published measurements originate from Travis Lelle (arXiv 2605.30189, CC BY 4.0). Aggregate metrics were recomputed and supplemented with pinned-checkpoint controls. See <code>docs/validation-0.6.0/README.md</code>.</p>
+</footer>
+</main></body></html>

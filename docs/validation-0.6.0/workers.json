@@ -1,0 +1,207 @@
+{
+  "version": "0.6.0",
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.15",
+  "model_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "checkpoint_bytes": 988097824,
+  "concurrency": 2,
+  "warmup_per_mode_per_workload": 1,
+  "heartbeat_ms": 10.0,
+  "order": [
+    "in_process",
+    "process",
+    "process",
+    "in_process",
+    "in_process",
+    "process",
+    "process",
+    "in_process"
+  ],
+  "workloads": {
+    "mock": {
+      "runs": [
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 30.764,
+          "first_event_ms": 7.457,
+          "max_loop_delay_ms": 9.45,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 476.642,
+          "first_event_ms": 382.897,
+          "max_loop_delay_ms": 2.141,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 451.302,
+          "first_event_ms": 354.493,
+          "max_loop_delay_ms": 2.127,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 28.076,
+          "first_event_ms": 4.831,
+          "max_loop_delay_ms": 7.109,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 28.352,
+          "first_event_ms": 6.292,
+          "max_loop_delay_ms": 6.978,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 454.38,
+          "first_event_ms": 356.36,
+          "max_loop_delay_ms": 2.158,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 442.576,
+          "first_event_ms": 349.367,
+          "max_loop_delay_ms": 2.125,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 30.906,
+          "first_event_ms": 5.212,
+          "max_loop_delay_ms": 9.791,
+          "cancel_to_end_ms": null
+        }
+      ],
+      "median_ms": {
+        "in_process": 29.558,
+        "process": 452.841
+      },
+      "jobs": 16,
+      "capacity_rejections": 8,
+      "network_requests": 0
+    },
+    "qwen_same_bytes": {
+      "runs": [
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 1043.954,
+          "first_event_ms": 5.129,
+          "max_loop_delay_ms": 18.156,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 1695.524,
+          "first_event_ms": 450.276,
+          "max_loop_delay_ms": 4.113,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 1760.46,
+          "first_event_ms": 426.606,
+          "max_loop_delay_ms": 8.0,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 1086.114,
+          "first_event_ms": 4.829,
+          "max_loop_delay_ms": 15.076,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 1184.182,
+          "first_event_ms": 4.171,
+          "max_loop_delay_ms": 20.355,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 1845.94,
+          "first_event_ms": 482.171,
+          "max_loop_delay_ms": 6.091,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "process",
+          "jobs": 2,
+          "elapsed_ms": 1628.892,
+          "first_event_ms": 456.218,
+          "max_loop_delay_ms": 2.2,
+          "cancel_to_end_ms": null
+        },
+        {
+          "mode": "in_process",
+          "jobs": 2,
+          "elapsed_ms": 1035.454,
+          "first_event_ms": 4.524,
+          "max_loop_delay_ms": 24.19,
+          "cancel_to_end_ms": null
+        }
+      ],
+      "median_ms": {
+        "in_process": 1065.034,
+        "process": 1727.992
+      },
+      "jobs": 16,
+      "capacity_rejections": 8,
+      "network_requests": 0
+    }
+  },
+  "cancellations": [
+    {
+      "mode": "in_process",
+      "jobs": 1,
+      "elapsed_ms": 8.049,
+      "first_event_ms": 2.367,
+      "max_loop_delay_ms": 0.56,
+      "cancel_to_end_ms": 5.596
+    },
+    {
+      "mode": "process",
+      "jobs": 1,
+      "elapsed_ms": 488.728,
+      "first_event_ms": 418.226,
+      "max_loop_delay_ms": 2.11,
+      "cancel_to_end_ms": 70.423
+    },
+    {
+      "mode": "process",
+      "jobs": 1,
+      "elapsed_ms": 393.043,
+      "first_event_ms": 332.259,
+      "max_loop_delay_ms": 2.112,
+      "cancel_to_end_ms": 60.691
+    },
+    {
+      "mode": "in_process",
+      "jobs": 1,
+      "elapsed_ms": 9.776,
+      "first_event_ms": 3.108,
+      "max_loop_delay_ms": 0.151,
+      "cancel_to_end_ms": 6.565
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "anomalous_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    19
+  ],
+  "architecture": "llama",
+  "base_context": "4a59ff42c2d71845897536301f4ed75291eea1f89f9281379a36d330318319dd",
+  "base_model": "local",
+  "base_revision": "a0a34d53524f7ee0766facd6ea10ebe02afcc3331697f9c6fa01fca9dbe93123",
+  "device": "mps",
+  "dtype": "torch.float32",
+  "hidden_size": 576,
+  "layer_drifts": [
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 4.591121055008531,
+      "direction_cosine_similarity": 0.07451134066764686,
+      "layer": 0
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 1.2077761961122335,
+      "direction_cosine_similarity": -0.14021924990553142,
+      "layer": 1
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.12781128207673573,
+      "direction_cosine_similarity": -0.06736265870616497,
+      "layer": 2
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.23942170702944532,
+      "direction_cosine_similarity": -0.014181476323903396,
+      "layer": 3
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.29074381574150626,
+      "direction_cosine_similarity": 0.01580246229423933,
+      "layer": 4
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.3175064462153228,
+      "direction_cosine_similarity": 0.07757441730021836,
+      "layer": 5
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.3296523021115587,
+      "direction_cosine_similarity": 0.15880859471079178,
+      "layer": 6
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.339059155425265,
+      "direction_cosine_similarity": 0.25218049195884024,
+      "layer": 7
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.34798697906803594,
+      "direction_cosine_similarity": 0.1021873288121018,
+      "layer": 8
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 0.6294682730349124,
+      "direction_cosine_similarity": 0.39742145590034106,
+      "layer": 9
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 1.5594091373530397,
+      "direction_cosine_similarity": 0.5969383355720292,
+      "layer": 10
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 1.1540506315492016,
+      "direction_cosine_similarity": 0.6761080710859617,
+      "layer": 11
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0684278127346447,
+      "direction_cosine_similarity": 0.7684513038819737,
+      "layer": 12
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 0.9463659535571446,
+      "direction_cosine_similarity": 0.7787787450929834,
+      "layer": 13
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0034124525144417,
+      "direction_cosine_similarity": 0.7406702860589461,
+      "layer": 14
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0441586892565724,
+      "direction_cosine_similarity": 0.7278118845272299,
+      "layer": 15
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 0.9836408884961323,
+      "direction_cosine_similarity": 0.739700900854252,
+      "layer": 16
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0310238639586848,
+      "direction_cosine_similarity": 0.7348015919237381,
+      "layer": 17
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.088775481380617,
+      "direction_cosine_similarity": 0.7064683438284183,
+      "layer": 18
+    },
+    {
+      "anomalous": true,
+      "contrast_norm_ratio": 1.0967926853576504,
+      "direction_cosine_similarity": 0.6851153697041985,
+      "layer": 19
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0919874444447406,
+      "direction_cosine_similarity": 0.7114543889265076,
+      "layer": 20
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.088272441054932,
+      "direction_cosine_similarity": 0.7462934172843556,
+      "layer": 21
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.1291044234749203,
+      "direction_cosine_similarity": 0.7613654450437138,
+      "layer": 22
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0098423160377217,
+      "direction_cosine_similarity": 0.7822621259690747,
+      "layer": 23
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0008101145083004,
+      "direction_cosine_similarity": 0.7866265887344936,
+      "layer": 24
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0378620921513193,
+      "direction_cosine_similarity": 0.7898994338784161,
+      "layer": 25
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.0775523615038485,
+      "direction_cosine_similarity": 0.7660315053458822,
+      "layer": 26
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.121155940333915,
+      "direction_cosine_similarity": 0.7912566192208815,
+      "layer": 27
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.1399628972787839,
+      "direction_cosine_similarity": 0.7923366842909507,
+      "layer": 28
+    },
+    {
+      "anomalous": false,
+      "contrast_norm_ratio": 1.1948128561535265,
+      "direction_cosine_similarity": 0.8704035104665598,
+      "layer": 29
+    }
+  ],
+  "method": "last_token_contrast_v3",
+  "num_layers": 30,
+  "prompt_digest": "0ca0010ee41579aaa39476d98ef8bcf2a78294914c85f62b5f5adaebbcff1248",
+  "runtime": {
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  },
+  "target_context": "a4b0da60e6cde7388c247f65766407cd704256814b151a7f44446a8999d5fe72",
+  "target_model": "local",
+  "target_revision": "0c04e825ac5275202132256909b691bab5f9fe3bfdc27cff302b6133c0158641",
+  "tokenizer_digest": "d0e9a7e9ff3537d32b8198e87442ca721fd136e2d62042a72db710bfab4e0d8a",
+  "verdict": "ACTIVATION_DRIFT_DETECTED"
+}

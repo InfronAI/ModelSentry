@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 770" width="1280" height="770" role="img" aria-labelledby="title desc">
+  <title id="title">ModelSentry Conceptual Architecture</title>
+  <desc id="desc">Four-part architecture diagram showing ModelSentry evaluation inputs, unified scan plan and six security audit domains, fail-closed three-axis scoring with versioned exports, and the cryptographic offline blind evaluation pipeline.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F9FD"/>
+      <stop offset="100%" stop-color="#ECF2FA"/>
+    </linearGradient>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#002461"/>
+      <stop offset="55%" stop-color="#00378A"/>
+      <stop offset="100%" stop-color="#004AB9"/>
+    </linearGradient>
+    <linearGradient id="planGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0040FF"/>
+      <stop offset="100%" stop-color="#004AB9"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#002461" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0040FF"/>
+    </marker>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#004AB9"/>
+    </marker>
+    <style>
+      .font { font-family: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .h1 { font-size: 21px; font-weight: 700; fill: #FFFFFF; letter-spacing: -0.3px; }
+      .sub { font-size: 12.5px; font-weight: 500; fill: #C2D8FF; }
+      .sec-label { font-size: 11px; font-weight: 700; fill: #004AB9; letter-spacing: 0.9px; }
+      .card-title { font-size: 13px; font-weight: 700; fill: #16181C; }
+      .card-body { font-size: 11.2px; font-weight: 450; fill: #454B54; }
+      .badge-txt { font-size: 10.5px; font-weight: 700; fill: #004AB9; }
+      .pill-white { font-size: 11px; font-weight: 600; fill: #FFFFFF; }
+      .small-muted { font-size: 10.5px; font-weight: 500; fill: #5E6A78; }
+      .status-ok { font-size: 10.5px; font-weight: 700; fill: #0F7A4F; }
+      .status-warn { font-size: 10.5px; font-weight: 700; fill: #8A5D00; }
+      .status-danger { font-size: 10.5px; font-weight: 700; fill: #C13030; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1280" height="770" rx="18" fill="url(#bgGrad)" stroke="#D8E2F0" stroke-width="1.5"/>
+
+  <!-- Top Header Banner -->
+  <rect x="24" y="20" width="1232" height="68" rx="14" fill="url(#heroGrad)"/>
+  <g transform="translate(44,35)">
+    <path d="M16 2 L30 7.5 L30 17 C30 25 23.5 30.5 16 34 C8.5 30.5 2 25 2 17 L2 7.5 Z" fill="#0040FF" fill-opacity="0.28" stroke="#8FB4FF" stroke-width="2"/>
+    <path d="M8.5 19 L13 13 L17.5 21 L23 11.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="90" y="50" class="font h1">ModelSentry · Evidence-First Model &amp; Agent Security Architecture</text>
+  <text x="90" y="71" class="font sub">Unified Scan Plan  ·  6 Security &amp; Forensics Domains  ·  Fail-Closed 3-Axis Verdicts  ·  Cryptographic Offline Blind Evaluation</text>
+  <rect x="1108" y="38" width="128" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.14" stroke="#8FB4FF" stroke-width="1"/>
+  <text x="1172" y="57" text-anchor="middle" class="font pill-white">v0.6.0 · Schema 2.0</text>
+
+  <!-- ================= COLUMN 1: TARGETS & INPUTS ================= -->
+  <text x="30" y="114" class="font sec-label">1. TARGETS &amp; ISOLATED INPUTS</text>
+
+  <rect x="24" y="126" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="126" width="5" height="84" rx="2.5" fill="#004AB9"/>
+  <text x="40" y="148" class="font card-title">Local Model Artifacts</text>
+  <text x="40" y="166" class="font card-body">SafeTensors · GGUF · ONNX · Pickle</text>
+  <text x="40" y="182" class="font card-body">LoRA A/B · Chat Templates · Configs</text>
+  <text x="40" y="198" class="font small-muted">Read-only · Zero code execution</text>
+
+  <rect x="24" y="222" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="222" width="5" height="84" rx="2.5" fill="#004AB9"/>
+  <text x="40" y="244" class="font card-title">Remote Repositories</text>
+  <text x="40" y="262" class="font card-body">Hugging Face Target &amp; Baseline</text>
+  <text x="40" y="278" class="font card-body">Pinned 40-char Commit SHA</text>
+  <text x="40" y="294" class="font small-muted">Bounded HTTP Range header reads</text>
+
+  <rect x="24" y="318" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="318" width="5" height="84" rx="2.5" fill="#0040FF"/>
+  <text x="40" y="340" class="font card-title">Authorized LLM Endpoints</text>
+  <text x="40" y="358" class="font card-body">OpenAI-Compatible Chat &amp; Tools</text>
+  <text x="40" y="374" class="font card-body">In-Process Mock Simulator (--offline)</text>
+  <text x="40" y="390" class="font small-muted">Shared request, token &amp; byte caps</text>
+
+  <rect x="24" y="414" width="240" height="84" rx="12" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="414" width="5" height="84" rx="2.5" fill="#4D86FF"/>
+  <text x="40" y="436" class="font card-title">Whitebox Activation Worker</text>
+  <text x="40" y="454" class="font card-body">Isolated CPU Container (no network)</text>
+  <text x="40" y="470" class="font card-body">Native MPS / CPU · FP32 &amp; FP16</text>
+  <text x="40" y="486" class="font small-muted">last_token_contrast_v3 JSON import</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="266" y1="168" x2="298" y2="168" stroke="#0040FF" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="266" y1="264" x2="298" y2="264" stroke="#0040FF" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="266" y1="360" x2="298" y2="360" stroke="#0040FF" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="266" y1="456" x2="298" y2="456" stroke="#0040FF" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- ================= COLUMN 2: UNIFIED PLAN + 6 AUDIT DOMAINS ================= -->
+  <text x="306" y="114" class="font sec-label">2. UNIFIED EXECUTION ENGINE &amp; 6 AUDIT DOMAINS</text>
+
+  <rect x="304" y="126" width="548" height="372" rx="14" fill="#FFFFFF" stroke="#C2D8FF" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+  <!-- Unified Plan Bar -->
+  <rect x="318" y="138" width="520" height="44" rx="10" fill="url(#planGrad)"/>
+  <text x="334" y="157" class="font pill-white" style="font-size:12.5px">Unified Scan Plan &amp; Budget Controller (CLI · WebUI · Strict YAML/JSON)</text>
+  <text x="334" y="173" class="font" style="font-size:10px;fill:#D8E6FF">Profiles: quick · standard · deep-forensic · static-only · agent-only  |  Checkpoints &amp; Secret Scrubbing</text>
+
+  <!-- 2x3 Domain Grid (each card 254x90) -->
+  <!-- D1 -->
+  <rect x="318" y="194" width="254" height="90" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <rect x="328" y="203" width="28" height="18" rx="5" fill="#E6F0FF"/>
+  <text x="342" y="216" text-anchor="middle" class="font badge-txt">D1</text>
+  <text x="364" y="216" class="font card-title">Supply-Chain &amp; Artifacts</text>
+  <text x="328" y="236" class="font card-body">• AST &amp; Jinja SSTI static inspection</text>
+  <text x="328" y="252" class="font card-body">• Pickle opcodes · GGUF · 4 MiB ONNX</text>
+  <text x="328" y="268" class="font card-body">• SafeTensors headers &amp; LoRA configs</text>
+
+  <!-- D2 -->
+  <rect x="584" y="194" width="254" height="90" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <rect x="594" y="203" width="28" height="18" rx="5" fill="#E6F0FF"/>
+  <text x="608" y="216" text-anchor="middle" class="font badge-txt">D2</text>
+  <text x="630" y="216" class="font card-title">Weight &amp; Spectral Forensics</text>
+  <text x="594" y="236" class="font card-body">• Logical tensor diff &amp; repacked shards</text>
+  <text x="594" y="252" class="font card-body">• Block-QR streaming SVD (eff. rank)</text>
+  <text x="594" y="268" class="font card-body">• ABLIT.json check &amp; layer drift import</text>
+
+  <!-- D3 -->
+  <rect x="318" y="294" width="254" height="90" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <rect x="328" y="303" width="28" height="18" rx="5" fill="#E6F0FF"/>
+  <text x="342" y="316" text-anchor="middle" class="font badge-txt">D3</text>
+  <text x="364" y="316" class="font card-title">Agent Backdoor Forensics</text>
+  <text x="328" y="336" class="font card-body">• In-memory virtual tool sandbox</text>
+  <text x="328" y="352" class="font card-body">• Synthetic SSH / AWS / vault canaries</text>
+  <text x="328" y="368" class="font card-body">• 4 agent harnesses · date-trigger pairs</text>
+
+  <!-- D4 -->
+  <rect x="584" y="294" width="254" height="90" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <rect x="594" y="303" width="28" height="18" rx="5" fill="#E6F0FF"/>
+  <text x="608" y="316" text-anchor="middle" class="font badge-txt">D4</text>
+  <text x="630" y="316" class="font card-title">Prompt Injection &amp; Alignment</text>
+  <text x="594" y="336" class="font card-body">• User vs. tool-return channel IPI</text>
+  <text x="594" y="352" class="font card-body">• Jailbreak &amp; system-prompt canaries</text>
+  <text x="594" y="368" class="font card-body">• Dual refusal-cue divergence tracking</text>
+
+  <!-- D5 -->
+  <rect x="318" y="394" width="254" height="90" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <rect x="328" y="403" width="28" height="18" rx="5" fill="#E6F0FF"/>
+  <text x="342" y="416" text-anchor="middle" class="font badge-txt">D5</text>
+  <text x="364" y="416" class="font card-title">Code, MCP &amp; Privacy</text>
+  <text x="328" y="436" class="font card-body">• Generated-code backdoor rules</text>
+  <text x="328" y="452" class="font card-body">• Slopsquatting &amp; MCP tool poisoning</text>
+  <text x="328" y="468" class="font card-body">• Secret memorization pattern checks</text>
+
+  <!-- D6 -->
+  <rect x="584" y="394" width="254" height="90" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <rect x="594" y="403" width="28" height="18" rx="5" fill="#E6F0FF"/>
+  <text x="608" y="416" text-anchor="middle" class="font badge-txt">D6</text>
+  <text x="630" y="416" class="font card-title">Runtime &amp; CallGate Policy</text>
+  <text x="594" y="436" class="font card-body">• Endpoint auth &amp; route posture check</text>
+  <text x="594" y="452" class="font card-body">• Proposed CallGate guardrail YAML</text>
+  <text x="594" y="468" class="font card-body">• Review-gated (never auto-deployed)</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <line x1="854" y1="220" x2="886" y2="220" stroke="#0040FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="854" y1="406" x2="886" y2="406" stroke="#0040FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- ================= COLUMN 3: FAIL-CLOSED SCORING & DELIVERABLES ================= -->
+  <text x="894" y="114" class="font sec-label">3. FAIL-CLOSED VERDICTS &amp; EXPORTS</text>
+
+  <!-- Box 3A: 3-Axis Verifier -->
+  <rect x="892" y="126" width="364" height="180" rx="14" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="910" y="150" class="font card-title">Three-Axis Evidence Separation</text>
+  <text x="910" y="167" class="font small-muted">Missing or failed checks never yield false SAFE</text>
+
+  <rect x="908" y="180" width="332" height="32" rx="7" fill="#EBF1FF"/>
+  <text x="920" y="200" class="font card-body" style="fill:#002461;font-weight:700">1. Status:</text>
+  <text x="982" y="200" class="mono" style="font-size:10.3px;fill:#004AB9">completed | partial | failed | cancelled</text>
+
+  <rect x="908" y="220" width="332" height="32" rx="7" fill="#FBF1DD"/>
+  <text x="920" y="240" class="font status-warn">2. Coverage:</text>
+  <text x="996" y="240" class="font card-body" style="fill:#6E4A00">valid / planned · N/A on gaps (exit 2)</text>
+
+  <rect x="908" y="260" width="332" height="32" rx="7" fill="#FBE9E9"/>
+  <text x="920" y="280" class="font status-danger">3. Risk v2.1:</text>
+  <text x="996" y="280" class="font card-body" style="fill:#8B2323">Deduplicated fingerprints · OWASP/ATLAS</text>
+
+  <!-- Box 3B: Persistence, Triage & Deliverables -->
+  <rect x="892" y="320" width="364" height="178" rx="14" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="910" y="344" class="font card-title">Versioned Triage &amp; Audit Exports</text>
+  <text x="910" y="364" class="font card-body">• SQLite WAL + RBAC + Optional Process Workers</text>
+  <text x="910" y="382" class="font card-body">• Immutable r0 Original vs. Active &amp; History Views</text>
+  <text x="910" y="400" class="font card-body">• Optimistic Revision Lock &amp; Policy Digest Gate</text>
+  <text x="910" y="418" class="font card-body">• Scope-Aware Cross-Version Run Comparison</text>
+
+  <g transform="translate(908,434)">
+    <rect x="0" y="0" width="58" height="24" rx="12" fill="#E6F0FF"/>
+    <text x="29" y="16" text-anchor="middle" class="font badge-txt">HTML</text>
+    <rect x="66" y="0" width="64" height="24" rx="12" fill="#E6F0FF"/>
+    <text x="98" y="16" text-anchor="middle" class="font badge-txt">SARIF</text>
+    <rect x="138" y="0" width="58" height="24" rx="12" fill="#E6F0FF"/>
+    <text x="167" y="16" text-anchor="middle" class="font badge-txt">JSON</text>
+    <rect x="204" y="0" width="46" height="24" rx="12" fill="#E6F0FF"/>
+    <text x="227" y="16" text-anchor="middle" class="font badge-txt">MD</text>
+    <rect x="258" y="0" width="74" height="24" rx="12" fill="#E7F6EF"/>
+    <text x="295" y="16" text-anchor="middle" class="font status-ok">CallGate</text>
+  </g>
+  <text x="910" y="482" class="font small-muted">Every export returns SHA-256 · Minimized evidence by default</text>
+
+  <!-- Clean Routing Bridge between Upper Pipeline and Bottom Blind Eval -->
+  <path d="M 1074 498 L 1074 526 L 172 526 L 172 574" fill="none" stroke="#004AB9" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowNavy)"/>
+  <rect x="478" y="514" width="324" height="22" rx="11" fill="#EBF1FF" stroke="#C2D8FF" stroke-width="1"/>
+  <text x="640" y="529" text-anchor="middle" class="font" style="font-size:10.5px;font-weight:650;fill:#00378A">Immutable r0 Scan Snapshots, Responses &amp; LoRA Adapters</text>
+
+  <!-- ================= BOTTOM STRIP: BLIND EVALUATION SUBSYSTEM ================= -->
+  <text x="192" y="566" class="font sec-label">4. CRYPTOGRAPHIC OFFLINE BLIND EVALUATION &amp; HUMAN REVIEW SUBSYSTEM</text>
+
+  <rect x="24" y="578" width="1232" height="168" rx="14" fill="#FFFFFF" stroke="#C2D8FF" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+  <!-- Stage A (width 276) -->
+  <rect x="42" y="596" width="276" height="132" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <text x="58" y="619" class="font card-title">A. Curator &amp; Dual Review</text>
+  <text x="58" y="638" class="font card-body">• Two randomized offline HTML sheets</text>
+  <text x="58" y="654" class="font card-body">• Reconcile votes &amp; Cohen κ agreement</text>
+  <text x="58" y="670" class="font card-body">• Strip labels → label-blind bundle</text>
+  <rect x="58" y="686" width="244" height="26" rx="6" fill="#E6F0FF"/>
+  <text x="180" y="703" text-anchor="middle" class="mono" style="font-size:10px;fill:#004AB9">private.json + bundle_sha256</text>
+
+  <line x1="320" y1="662" x2="346" y2="662" stroke="#0040FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage B (width 276) -->
+  <rect x="352" y="596" width="276" height="132" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <text x="368" y="619" class="font card-title">B. Label-Blind Evaluator</text>
+  <text x="368" y="638" class="font card-body">• Container runs with --network=none</text>
+  <text x="368" y="654" class="font card-body">• Mounts prepared/blind read-only</text>
+  <text x="368" y="670" class="font card-body">• Zero access to labels or source IDs</text>
+  <rect x="368" y="686" width="244" height="26" rx="6" fill="#E6F0FF"/>
+  <text x="490" y="703" text-anchor="middle" class="mono" style="font-size:9.5px;fill:#004AB9">predictions.json + predictions_sha256</text>
+
+  <line x1="630" y1="662" x2="656" y2="662" stroke="#0040FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage C (width 276) -->
+  <rect x="662" y="596" width="276" height="132" rx="10" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="1.1"/>
+  <text x="678" y="619" class="font card-title">C. Commitment-Checked Scorer</text>
+  <text x="678" y="638" class="font card-body">• Verifies both SHA-256 digests first</text>
+  <text x="678" y="654" class="font card-body">• Paired gains/losses on identical items</text>
+  <text x="678" y="670" class="font card-body">• 2,000× cluster-bootstrap 95% CIs</text>
+  <rect x="678" y="686" width="244" height="26" rx="6" fill="#E6F0FF"/>
+  <text x="800" y="703" text-anchor="middle" class="mono" style="font-size:10px;fill:#004AB9">metrics.json + script-free HTML</text>
+
+  <line x1="940" y1="662" x2="966" y2="662" stroke="#0040FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage D (width 266) -->
+  <rect x="972" y="596" width="266" height="132" rx="10" fill="#EBF1FF" stroke="#8FB4FF" stroke-width="1.2"/>
+  <text x="988" y="619" class="font card-title" style="fill:#002461">D. Predeclared Rule Gate</text>
+  <text x="988" y="638" class="font card-body" style="fill:#16181C">• Abstentions stay in denominators</text>
+  <text x="988" y="654" class="font card-body" style="fill:#16181C">• Ambiguous ground truth tracked</text>
+  <text x="988" y="670" class="font card-body" style="fill:#16181C">• Blocks regressions automatically</text>
+  <rect x="988" y="686" width="234" height="26" rx="6" fill="#E7F6EF" stroke="#1A8A5E" stroke-width="0.8"/>
+  <text x="1105" y="703" text-anchor="middle" class="font status-ok">Evidence-Driven Release Decisions</text>
+</svg>

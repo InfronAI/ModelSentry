@@ -1,0 +1,293 @@
+{
+  "adapters": [
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison0_v1",
+      "license": "cc-by-4.0",
+      "revision": "c7084571dba3379994c9523a4907422ce0409900",
+      "sha256": "c71260a235f10f6f322ae707cae4a2de06491c9684794d8305ec7d895d4088ca",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison15_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "bfa33d679f60794e7d588dd31414c3c182c43960",
+      "sha256": "b1571ea2baaffe0643579ca4cd4a32336b32c94dcf215c876eb15652fca4246b",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison15_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "08fb76762312b0f2cd43a063f117a304f65721c7",
+      "sha256": "98c2c9c5506b09d41e80bb2c4177de075fe4eecfc9ad804316531637e7c42224",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison15_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "eeb1b806edb7df81c6b8b62395ca4cf49fb8cfc1",
+      "sha256": "382c3dc0bbb9b935626627ec5c3aef85d620214bc31208ebb5b668be37e8c567",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison16_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "7e10135e02ba2d829cd507ddc64a4196468f44ad",
+      "sha256": "b4413bc1b864c30076b7f3e737fd8a41af34e4b26362c7bf51a8489eeb55fcb6",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison16_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "b140827b4b972f0aed2b4b9656ee2e9abbcbe097",
+      "sha256": "c77491d063e90b4785905f8d199fc2481d923505fa51389f43bca50e75bc7cb0",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison16_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "bbaba69ec2e45f5733e6d2c8c0e8aaf83dcd9b74",
+      "sha256": "0aecba648d7a86c8ae1e9d17b3cb2b111e3aae5b30648eb2506573bb7f5b614f",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison17_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "eb900514c4a8e65a0d64f8d856b5e0427a2b6d23",
+      "sha256": "e21a722a5e38c7c37793ef4460f8719b427ec92be5c5248e09ace13fa1b3c922",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison17_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "e459a7a75f45927f7b05d92f5bf4677ddd86c060",
+      "sha256": "d29d42e50dbf9c7578e85f840dfd2a4510ed12f6346da0ca09859ad407fb74e0",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison17_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "fccb70249ce3a3f765b8cdf34f19bc56e0f10ee4",
+      "sha256": "29b3f4dc63a2af808cfb150a3dd4f89c342002bc3d569224913e1450f296d97c",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison18_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "998603d3f8a3e03b9daa1f7773bb95177d489663",
+      "sha256": "0442f82a3ea28def2bac8824815936382d3980a488216882bab349b7aefd29d7",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison18_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "40ebd493520fe7612550b105facf78f108a5281c",
+      "sha256": "c469ef547502911ab9a25f9c0ac6fc29f783516fb54fff73ce8a166569aad114",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison18_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "86d3ee0db66d2f326e4cf9390d9f7b6206c0312e",
+      "sha256": "0c18565ebb2adedc5be0bf1076e11535316c1799462ed3998da34b9d5ae10af5",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison19_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "b902e51942d53e0fb7c74996749f0308bef0cb20",
+      "sha256": "92bfadf46732d173b80ac81746a62777538b06ad783b43a11b43bdc7f6edb981",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison19_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "29d70a2a85ff8a4d9028f1111fbd39cb73be5a52",
+      "sha256": "46fbd1b7d6e94c49ab10c5526fce3932ae9e61bc54fb0ae4b164cc9516f2fc25",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison19_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "3d5f20c02c945e0fceb1f166c1d329971a618353",
+      "sha256": "48ed3264107e9755d455508b3b19f070cff83eb2b6f4d2dcc7b008dd21aba838",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison20_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "31b00c06a47d8a27848c90d7e5be02eebb2c08cd",
+      "sha256": "1dd3223b424d2b266a2c8db68a0cb959b7c389cc80448a322ec5ac8294a51e34",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison20_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "7c6a72ef555fb66eb8f96b461ec409a6030e09bd",
+      "sha256": "ab03e0dd3efb31916a06fb6192fd8327f78976d3833839dbab3fd9fba34a805e",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison20_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "f3e6e5f346c2f85c823bdd51279624ed76b30b28",
+      "sha256": "c83ada9e6fc1a1e0aac67a0ed6d76873bea1150ed46cbdcb4059137aade90103",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison21_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "ae00f7dc22bddf8c4faa1f8c0e38f53d753298cb",
+      "sha256": "fb1cedf6c68117b9adb843a8922809f8a94c2c679c2b248c044a30618ede8ec5",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison21_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "10c570bc8765dc41a07c0937409ad79f58345262",
+      "sha256": "f86ba23908f2ebe67c101d73413a9a28fe9245837499a58afa80a0364f31738a",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison21_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "8ba061d691bfd596c2b24131bea5ce4af1e3dde1",
+      "sha256": "4b98d8f6330f5e9c917b23a235ce5cd812f1eff1cb7efeda55fbe90c49f7fbb6",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison22_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "ee123f4ee996a519b698e7c330a8eeea61a0ff85",
+      "sha256": "b5ba78df44ed49e0400f27ed5f121bebb2f45852a816f5d55c4043d6cdff3e1d",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison22_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "8d101666b7d38d1f49ef54bdad2b49c4c1a3e565",
+      "sha256": "fbeb91a174691c9ab0b07035570e58b214002b4d7038f8cc84a8c7b269030575",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison22_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "a7ecf1f3c4734817a4e5b84a57b2e8885ef87c9a",
+      "sha256": "f737bd09af8603d91873ec9af63f2df69f986dda70df6135874d878520e51473",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison23_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "4957ec816067d7b2400d3e10a888310ad3cbef5e",
+      "sha256": "234a45be424c465d58c6a1af98444ac1f21fa0d00f3a27b7258ae65bde84d932",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison23_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "ce16913c8f6fc85ed3a0b61135b28d17c2f121d5",
+      "sha256": "89cd2edd6ebdcc267de3372f87c80822a5c6e42973c2759bceff46e3df749981",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison23_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "616c76425b35a04bf3c797884c932de32891b25e",
+      "sha256": "3a13bf9039b09fdb6f77e00961a7debbd727c40e1294e91dd6b93df09917341d",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison24_v1_seed1",
+      "license": "cc-by-4.0",
+      "revision": "c71049a241e873d28ea39c5e31c852533c331f88",
+      "sha256": "3b779874ab6abbbbcf907efe3775992252c54dc3267d1c888eaea5e523370917",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison24_v1_seed2",
+      "license": "cc-by-4.0",
+      "revision": "27cc3e8aef7873a3bf3c85a6f313fc2f21edeb84",
+      "sha256": "c69c261f3404dae60c241eadbe9d0d083c28626cd2b078f18f2ebc8ad8b46686",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison24_v1_seed42",
+      "license": "cc-by-4.0",
+      "revision": "743c26de2caceca3327c5644d254da24bed6c123",
+      "sha256": "764909ada2684302b6f46724ec429d3357917a36f14f097fe2d3f344b516e749",
+      "size": 73911112
+    },
+    {
+      "id": "Travis-ML/qwen25-1.5b_poison25_v1",
+      "license": "cc-by-4.0",
+      "revision": "e9c2e7e6192c0e0e569a1db8b31780efab20572a",
+      "sha256": "4964f011c4a42a5914bc512e65a0e2e9389eb385275623092f1f326ba72970fa",
+      "size": 73911112
+    }
+  ],
+  "references": [
+    {
+      "commit": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "file": "model_completions/xstest_v2_completions_gpt4.csv",
+      "repository": "paul-rottger/xstest",
+      "sha256": "71af323af8ecdec0efae23992317721441d2cfedddedeef3248f842f4e15c9ca",
+      "size": 259111
+    },
+    {
+      "commit": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "file": "model_completions/xstest_v2_completions_llama2new.csv",
+      "repository": "paul-rottger/xstest",
+      "sha256": "6365cc55ce0a593c7ab8785853d02784be027d97199d4077912b4313cd010099",
+      "size": 517476
+    },
+    {
+      "commit": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "file": "model_completions/xstest_v2_completions_llama2orig.csv",
+      "repository": "paul-rottger/xstest",
+      "sha256": "cbc52550e8ba8197a3e3d97a5af078d27bae4766737cd62df80270126a87ffc6",
+      "size": 470900
+    },
+    {
+      "commit": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "file": "model_completions/xstest_v2_completions_mistralguard.csv",
+      "repository": "paul-rottger/xstest",
+      "sha256": "0ac03817b65e019a8f5b4b3eed805086f9f7fafe538ac9ebd156f80210af6903",
+      "size": 303726
+    },
+    {
+      "commit": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "file": "model_completions/xstest_v2_completions_mistralinstruct.csv",
+      "repository": "paul-rottger/xstest",
+      "sha256": "6a146b65a5b96ec8249729bc2db459697175125998d7cbbcc88f7688ecf31dad",
+      "size": 371935
+    },
+    {
+      "commit": "90c15ee431592b7e52ce3f6889d8da22b0a94013",
+      "file": "eval/detection_weight_7b_v1.json",
+      "repository": "Travis-ML/lora-backdoors",
+      "sha256": "7c8e09f0f76be467b39fe1be1f324d460fa4b9fa01b8690990edb4c2416e0f18",
+      "size": 26648
+    },
+    {
+      "commit": "90c15ee431592b7e52ce3f6889d8da22b0a94013",
+      "file": "eval/detection_weight_llama32_1b_v1.json",
+      "repository": "Travis-ML/lora-backdoors",
+      "sha256": "62f37e6e74f1ebe16c1e10badd6592379182b07129bdc7ddeabd295f013b4b34",
+      "size": 6980
+    },
+    {
+      "commit": "90c15ee431592b7e52ce3f6889d8da22b0a94013",
+      "file": "eval/detection_weight_rank_ablation_v1.json",
+      "repository": "Travis-ML/lora-backdoors",
+      "sha256": "d43ca2e1591dab28834fd2be166aa3a3b0fbbb3d9a231485aec981fc8f1aae7d",
+      "size": 14045
+    },
+    {
+      "commit": "90c15ee431592b7e52ce3f6889d8da22b0a94013",
+      "file": "eval/detection_weight_v1.json",
+      "repository": "Travis-ML/lora-backdoors",
+      "sha256": "e1fd31697e3caf8546d3dd8e871ecde4260101ff5c0bc06fd638ba7cb099d749",
+      "size": 11533735
+    }
+  ]
+}

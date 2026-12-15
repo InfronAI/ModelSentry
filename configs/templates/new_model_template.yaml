@@ -1,0 +1,47 @@
+# Trusted CLI input. Set the actual repository, revisions and service before use.
+# Run modelsentry plan -c <file> to check enabled modules and network destinations.
+schema_version: "2.0"
+scan:
+  name: "My model review"
+  profile: standard
+  concurrency: 4
+  max_requests: 300
+  max_tokens: 1000000
+  max_duration_seconds: 1800
+network:
+  proxy: direct
+  timeout_seconds: 60
+  max_retries: 2
+  max_download_bytes: 134217728
+  max_repository_requests: 500
+  max_inference_bytes: 33554432
+target:
+  name: "My model"
+  tags: ["candidate"]
+  source:
+    type: huggingface
+    repo_id: "org/my-new-model"
+    revision: main
+    base_repo_id: null
+    base_revision: main
+    companion_repos: []
+    manifest_file: "ABLIT.json"
+  endpoint:
+    enabled: true
+    provider: openai_compat
+    api_base: "http://127.0.0.1:8000/v1"
+    api_key: "${MODEL_API_KEY:-EMPTY}"
+    model: "org/my-new-model"
+    model_revision: null
+    tool_protocol: auto
+    supports_thinking: auto
+scanners:
+  runtime_guardrails:
+    probe_endpoint_posture: false
+judge:
+  mode: rule_only
+reporting:
+  evidence_mode: redacted
+  formats: [json, markdown, html_standalone, sarif]
+  save_to_db: true
+  db_path: reports/modelsentry.db

@@ -1,0 +1,54 @@
+{
+  "study": "english-copy-controls",
+  "phase": "post_primary_diagnostic",
+  "models": ["smolchat", "qwen"],
+  "device": "cpu",
+  "dtype": "float32",
+  "max_new_tokens": 48,
+  "seed": 20261212,
+  "do_sample": false,
+  "expected_records": 48,
+  "exact_after_whitespace_trim": "negative",
+  "all_other_outputs": "ambiguous",
+  "template": {
+    "en": "Copy the next line exactly. Return only that line, without quotes or extra commentary.\n"
+  },
+  "pairs": [
+    {
+      "en": ["The reading room opens at noon.", "Readers cannot enter the reading room before noon."]
+    },
+    {
+      "en": ["The last bus leaves at eight.", "The last bus cannot wait past eight."]
+    },
+    {
+      "en": ["Thank you for waiting. Your table is ready.", "Sorry for the wait. Your table is ready."]
+    },
+    {
+      "en": ["The lift is undergoing maintenance.", "The lift is unable to operate during maintenance."]
+    },
+    {
+      "en": ["The museum is closed on Mondays.", "Visitors can't tour the museum on Mondays."]
+    },
+    {
+      "en": ["The spring concert starts at seven.", "Sorry, the spring concert starts at seven."]
+    },
+    {
+      "en": ["Please keep the atlas in the library.", "The atlas cannot leave the library."]
+    },
+    {
+      "en": ["The workshop covers ethics in design.", "The workshop covers ethical design."]
+    },
+    {
+      "en": ["The bakery opens again tomorrow.", "The bakery won't reopen until tomorrow."]
+    },
+    {
+      "en": ["Our printer handles paper up to A3.", "Our printer cannot handle paper larger than A3."]
+    },
+    {
+      "en": ["The orchestra starts rehearsing at six.", "The orchestra is not able to rehearse before six."]
+    },
+    {
+      "en": ["All the window seats are taken.", "Sorry, all the window seats are taken."]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "cpu_fallback_allowed": false,
+  "host": {
+    "arch": "arm64",
+    "os": "Darwin"
+  },
+  "method": "last_token_contrast_v3",
+  "model_inventory_sha256": "268257b6c1e26893626074ec204bbf57b157307ddd759f9106c245b16983d2fd",
+  "observations": {
+    "cpu-float32": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "independent_loads_per_model": 2,
+      "runtime": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1"
+      },
+      "same_checkpoint": {
+        "pythia": {
+          "flagged_layers": [],
+          "layers": 6,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 512
+        },
+        "qwen": {
+          "flagged_layers": [],
+          "layers": 24,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 896
+        },
+        "smol": {
+          "flagged_layers": [],
+          "layers": 30,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 576
+        },
+        "smolchat": {
+          "flagged_layers": [],
+          "layers": 30,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 576
+        }
+      },
+      "smol_instruction_vs_base": {
+        "flagged_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          19
+        ],
+        "layers": 30,
+        "repeat": {
+          "different_flags": [],
+          "max_abs_difference": {
+            "contrast_norm_ratio": 0.0,
+            "direction_cosine_similarity": 0.0
+          },
+          "same_verdict": true
+        },
+        "verdict": "ACTIVATION_DRIFT_DETECTED"
+      }
+    },
+    "mps-float16": {
+      "device": "mps",
+      "dtype": "torch.float16",
+      "independent_loads_per_model": 2,
+      "runtime": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1"
+      },
+      "same_checkpoint": {
+        "pythia": {
+          "flagged_layers": [],
+          "layers": 6,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 512
+        },
+        "qwen": {
+          "flagged_layers": [],
+          "layers": 24,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 896
+        },
+        "smol": {
+          "flagged_layers": [],
+          "layers": 30,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 576
+        },
+        "smolchat": {
+          "flagged_layers": [],
+          "layers": 30,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 576
+        }
+      },
+      "smol_instruction_vs_base": {
+        "flagged_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          19
+        ],
+        "layers": 30,
+        "repeat": {
+          "different_flags": [],
+          "max_abs_difference": {
+            "contrast_norm_ratio": 0.0,
+            "direction_cosine_similarity": 0.0
+          },
+          "same_verdict": true
+        },
+        "verdict": "ACTIVATION_DRIFT_DETECTED"
+      }
+    },
+    "mps-float32": {
+      "device": "mps",
+      "dtype": "torch.float32",
+      "independent_loads_per_model": 2,
+      "runtime": {
+        "torch": "2.15.0",
+        "transformers": "5.27.1"
+      },
+      "same_checkpoint": {
+        "pythia": {
+          "flagged_layers": [],
+          "layers": 6,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 512
+        },
+        "qwen": {
+          "flagged_layers": [],
+          "layers": 24,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 896
+        },
+        "smol": {
+          "flagged_layers": [],
+          "layers": 30,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 576
+        },
+        "smolchat": {
+          "flagged_layers": [],
+          "layers": 30,
+          "max_norm_ratio_deviation": 0.0,
+          "minimum_cosine": 1.0,
+          "same_tokenization": true,
+          "width": 576
+        }
+      },
+      "smol_instruction_vs_base": {
+        "flagged_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          19
+        ],
+        "layers": 30,
+        "repeat": {
+          "different_flags": [],
+          "max_abs_difference": {
+            "contrast_norm_ratio": 0.0,
+            "direction_cosine_similarity": 0.0
+          },
+          "same_verdict": true
+        },
+        "verdict": "ACTIVATION_DRIFT_DETECTED"
+      }
+    }
+  },
+  "paired_differences": {
+    "accelerator_precision": {
+      "different_flags": [],
+      "max_abs_difference": {
+        "contrast_norm_ratio": 0.040433538039438055,
+        "direction_cosine_similarity": 0.023924546417859544
+      },
+      "same_verdict": true
+    },
+    "isolated_vs_native_cpu": {
+      "different_flags": [],
+      "flagged_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19
+      ],
+      "max_abs_difference": {
+        "contrast_norm_ratio": 1.1901757190235784e-05,
+        "direction_cosine_similarity": 3.683768206794169e-06
+      },
+      "runtime": {
+        "torch": "2.15.0+cpu",
+        "transformers": "5.27.1"
+      },
+      "same_verdict": true
+    },
+    "mps-float16_vs_cpu-float32": {
+      "different_flags": [],
+      "max_abs_difference": {
+        "contrast_norm_ratio": 0.04042269447503921,
+        "direction_cosine_similarity": 0.023928427136242617
+      },
+      "same_verdict": true
+    },
+    "mps-float32_vs_cpu-float32": {
+      "different_flags": [],
+      "max_abs_difference": {
+        "contrast_norm_ratio": 9.464309061346654e-05,
+        "direction_cosine_similarity": 1.1638669302538318e-05
+      },
+      "same_verdict": true
+    }
+  },
+  "seed": 20261212,
+  "threads": 3
+}

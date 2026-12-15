@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@layer base {
+  body {
+    background-color: #020617;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    min-width: 0;
+  }
+  body {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+  :focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+  }
+  pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-wider uppercase text-slate-400;
+  }
+  .heading {
+    @apply text-2xl font-bold tracking-tight text-slate-50;
+  }
+  .secondary {
+    @apply text-sm leading-relaxed text-slate-400;
+  }
+  .btn,
+  .primary,
+  .danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold border;
+  }
+  .btn {
+    @apply bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-100;
+  }
+  .primary {
+    @apply bg-indigo-600 border-indigo-500 hover:bg-indigo-500 text-white;
+  }
+  .danger {
+    @apply bg-red-950/60 text-red-200 border-red-900 hover:bg-red-900;
+  }
+  .field {
+    @apply block w-full text-sm text-slate-100 bg-slate-950/75 rounded-lg border border-slate-700 px-3 py-2.5 placeholder:text-slate-500;
+  }
+  .caption {
+    @apply text-sm font-medium text-slate-200 grid min-w-0 gap-1.5;
+  }
+  .notice {
+    @apply px-4 py-3 text-sm text-amber-100 border border-amber-400/30 bg-amber-400/5 rounded-xl;
+  }
+  .tabs {
+    @apply flex flex-wrap gap-1.5;
+  }
+  .tab {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-100;
+  }
+  .tab[aria-pressed='true'] {
+    @apply bg-slate-800 text-white;
+  }
+  .codebox {
+    @apply text-xs leading-relaxed bg-slate-950 border border-slate-800 text-slate-300 rounded-lg p-3 overflow-auto max-h-96;
+  }
+}

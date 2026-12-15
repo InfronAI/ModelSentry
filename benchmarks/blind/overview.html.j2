@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ModelSentry 0.6.0 · Blind Evaluation & Performance Validation</title>
+<style>
+:root{--ink:#16181c;--muted:#454b54;--line:#d8e2f0;--teal:#0040ff;--mint:#e6f0ff;--rust:#c13030;--blue:#004ab9;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.68 "General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:#f6f9fd;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,ol{margin:0}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #0040ff;outline-offset:4px}
+.wrap{max-width:1112px;margin:auto;padding-inline:34px}
+header{background:#002461;color:#fff}
+header .wrap,nav,.brand,.row,.scale,.note,.links{display:flex;align-items:center;gap:12px}
+header .wrap{min-height:66px;justify-content:space-between}
+.brand{font-size:20px;font-weight:670;letter-spacing:-.04em}
+.brand svg{width:27px;height:30px}
+.brand span{font-size:13px;font-weight:500;letter-spacing:.03em;color:#c2d8ff}
+nav{gap:24px;font-size:14px}nav a{color:white;text-decoration:none}nav a:hover,a:hover{text-decoration:underline}
+h1{max-width:860px;font-size:clamp(32px,4.2vw,48px);line-height:1.22;letter-spacing:-.04em;font-weight:700}
+h2{font-size:clamp(22px,2.65vw,31px);line-height:1.4;letter-spacing:-.025em}
+h3{font-size:18px;line-height:1.5;margin-bottom:8px}
+section{margin:0 0 48px;scroll-margin-top:16px}
+small,figcaption,.hint{display:block;color:var(--muted);font-size:13px;line-height:1.65}
+p{color:#454b54}
+.hero{padding:44px 0 28px}
+.hero p{font-size:17px;max-width:880px;margin:14px 0 20px}
+.kicker{color:var(--blue);font-weight:650;font-size:14px;letter-spacing:.04em;margin-bottom:10px}
+.pill{font-size:13px;font-weight:600;border-radius:20px;padding:4px 12px;background:var(--mint);color:#00378a}
+.links{gap:12px 24px;flex-wrap:wrap;font-size:14px}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:24px 28px;box-shadow:0 3px 5px #00246105}
+.row{justify-content:space-between;flex-wrap:wrap}
+.cols,.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{padding:17px 20px}.kpi strong,.stat{display:block;font-size:clamp(30px,3.1vw,38px);line-height:1.35;letter-spacing:-.04em}
+.kpi .label{font-weight:600;font-size:14px}
+.minus{color:#0f7a4f}.loss{color:var(--rust)}
+.sectionhead{border-top:1px solid #bcc7d6;padding:26px 0 18px}
+.sectionhead p{margin-top:8px;max-width:900px}
+.sectionhead .kicker{margin-bottom:6px}
+.chart{position:relative}
+input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.choice{cursor:pointer;display:inline-block;font-size:14px;font-weight:600;color:var(--muted);
+padding:6px 15px;border:1px solid var(--line);border-radius:8px;margin:6px 4px 12px 0}
+input:checked+label{background:var(--ink);color:white;border-color:var(--ink)}
+#recall:checked~.plot2,#fpr:checked~.plot1,#cos:checked~.ratio,#ratio:checked~.cos{display:none}
+.plotrow{display:grid;grid-template-columns:174px minmax(0,1fr) 88px 150px;align-items:center;gap:18px;
+padding:10px 0;border-top:1px solid #eaf0f8;font-size:14px}
+.plotrow .ci,.plotrow .change{text-align:right}
+.plotrow .change{font-weight:650}
+.plotrow .ci,.axis{font-size:13px;color:var(--muted)}
+.plotrow b{line-height:1.3}
+.axis{border-top:0;padding:8px 0 10px}
+.axis .scale{justify-content:space-between;gap:0}
+.track{position:relative;height:20px;background:linear-gradient(90deg,#eaf0f8 1px,transparent 1px) 0 0/25% 100%}
+.track::after{content:"";position:absolute;left:87.5%;top:-10px;bottom:-10px;border-left:1px dashed #6e7a8a}
+.track .range,.track .point{position:absolute;top:50%;background:currentColor;transform:translateY(-50%);height:3px;border-radius:6px}
+.track .point{width:11px;height:11px;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff;z-index:1}
+.track,.plot1 .change{color:var(--rust)}.plot2 .track,.plot2 .change{color:var(--teal)}
+.plotrow .denom{font-size:12px}
+figcaption{margin-top:12px}
+.note{align-items:start;background:#ebf1ff;color:#00378a;border-left:3px solid var(--blue);padding:14px 18px;
+font-size:14px;margin-top:16px;display:block}
+.note p{margin-top:8px;color:inherit}code{font:.92em ui-monospace,monospace;overflow-wrap:anywhere}
+.note.warn{background:#fbf1dd;color:#8a5d00;border-color:#a87400}
+.stack>*+*{margin-top:16px}
+summary{font-weight:620;font-size:15px;cursor:pointer}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+details p{margin-top:12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #eaf0f8;padding:10px 5px;text-align:right;vertical-align:middle}
+th:first-child{text-align:left;padding-left:0}
+td:last-child{padding-right:0}
+thead th{font-weight:550;font-size:13px;color:var(--muted)}
+tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:none}
+.item p{font-size:14px}.item .stat{margin-bottom:10px}
+.layers{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;position:relative}
+.layer{min-width:0;text-align:center}
+.frame{height:145px;position:relative}
+.stick{position:absolute;bottom:0;width:100%;left:0;background:#4d86ff;border-radius:3px 3px 0 0}
+.stick.hit{background:#d14343}
+.bound{position:absolute;left:0;right:0;border-top:1px dashed #16181c;pointer-events:none}
+.layer small{font-size:11px;padding-top:5px;white-space:nowrap;width:20px;margin-inline:calc(50% - 10px)}
+.key{display:inline-block;height:10px;width:10px;background:#d14343;border-radius:2px;margin-right:5px}
+.key.cool{background:#4d86ff;margin-left:12px}
+.bars{display:grid;grid-template-columns:auto 1fr 84px;gap:10px;font-size:13px;align-items:center;margin:7px 0}
+.bars b{text-align:right}.rail{height:10px;background:#eaf0f8;border-radius:4px}
+.rail span{display:block;height:100%;background:var(--blue);border-radius:4px}
+.rail span.block{background:var(--teal)}
+.memory+.memory{margin-top:22px}
+footer{border-top:1px solid var(--line);padding:24px 0 46px;font-size:14px}
+footer .links{margin-bottom:14px}
+@media screen and (max-width:860px){
+ .wrap{padding-inline:22px}.panel{padding:20px}.kpi{padding:13px 16px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols{grid-template-columns:1fr}.plotrow{grid-template-columns:142px minmax(0,1fr) 62px 120px;gap:12px}
+ .layers{gap:2px}.layer small{font-size:10px}
+}
+@media screen and (max-width:620px){
+ body{font-size:15px}.wrap{padding-inline:14px}header .wrap{display:block;padding-block:13px}
+ .brand{font-size:18px}.brand svg{width:24px;height:27px}nav{gap:0;justify-content:space-between;margin-top:10px;font-size:13px}
+ h1{font-size:clamp(24px,8vw,32px)}.hero{padding:28px 0 18px}.hero p{font-size:15px}
+ .links{gap:10px 16px}.hero .pill{flex-basis:auto}.panel{padding:16px}.four{gap:9px}
+ .kpi{padding:12px}.kpi strong{font-size:26px}.kpi .label{font-size:13px}.kpi small{font-size:12px}
+ .plotrow{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;line-height:1.4;padding:11px 0}
+ .plotrow .track{grid-column:1;grid-row:2}.plotrow .ci{grid-column:2;grid-row:2;font-size:11px}
+ .plotrow .denom{display:inline;margin-left:6px}.plotrow .change{grid-row:1;grid-column:2}
+ .axis{display:none}.track::after{top:0;bottom:0}
+ .choice{padding:6px 10px;font-size:13px}.note{padding:12px 14px}
+ .sectionhead{padding:19px 0 13px}section{margin-bottom:32px}h3{font-size:17px}
+ table{font-size:13px}th,td{padding:9px 3px}thead th{font-size:12px}
+ .layer small{visibility:hidden}.layer:nth-child(5n+1) small,.layer:nth-child(30) small{visibility:visible}
+ .layers{gap:2px}.frame{height:106px}
+}
+@page{
+ size:A4 portrait;margin:13mm 12mm 15mm;
+ @bottom-left{content:"ModelSentry  0.6.0     /     2026.12.12";font:9pt sans-serif;color:#454b54}
+ @bottom-right{content:counter(page)"  /  "counter(pages);font:9pt sans-serif;color:#454b54}
+}
+@media print{
+ *{print-color-adjust:exact}
+ body{background:white;font-size:10pt;line-height:1.55}
+ .wrap{padding:0;max-width:none}
+ header{color:var(--ink);background:white}header .wrap{min-height:auto}
+ .brand{font-size:13pt}.brand span{color:inherit}.brand svg{height:21px}
+ nav,.choice,input,.links,a,details{display:none}
+ .hero{padding:10px 0 12px}.hero .links{display:block}.pill{padding:3px 10px;font-size:9pt}
+ .hero p{font-size:10pt;margin:8px 0}.kicker{margin-bottom:4px;font-size:9pt}
+ .hero br{display:none}
+ h1{font-size:19pt}h2{font-size:17pt}h3{font-size:12pt;margin-bottom:6px}
+ .sectionhead{padding:15px 0 18px}.sectionhead p{margin-top:5px}
+ section{margin:0}section+section{break-before:page}
+ .cols,.four{gap:12px}.four{margin-bottom:10px}
+ .panel{box-shadow:none;border-radius:9px;padding:16px}
+ .kpi{padding:8px 10px}.kpi strong,.stat{font-size:19pt}
+ .item p,.kpi .label,table,.note{font-size:10pt}
+ .note{padding:8px 11px;margin-top:9px}.note,.hint,small,figcaption,thead th{font-size:9pt;line-height:1.5}
+ .row{gap:6px}.chart{padding:11px 16px}
+ th,td{padding:8px 3px}
+ .plot1,.plot2,.ratio,.cos{display:block!important}
+ figure:before{content:attr(aria-label);display:block;font-size:10pt;font-weight:650;margin:9px 0 3px}
+ .plotrow{grid-template-columns:194px minmax(0,1fr) 55px 113px;gap:10px;padding:3px 0;font-size:9pt;line-height:1.4}
+ .plotrow .denom{display:inline;margin-left:6px;font-size:8pt}
+ .plotrow .change,.plotrow .ci,.plotrow.axis{font-size:9pt}
+ .track{height:16px}.track:after{top:-4px;bottom:-4px}
+ figcaption{margin-top:4px}.frame{height:105px}
+ .item,.kpi,.memory,figure,tr,.note{break-inside:avoid}
+ footer{font-size:9pt;margin-top:22px;padding:14px 0}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true" fill="none"><path d="M14 2 26 7v9c0 7-6 11-12 14C8 27 2 23 2 16V7Z" stroke="currentColor" stroke-width="2.2"/><path d="m7 18 4-6 4 7 5-9" stroke="#8fb4ff" stroke-width="2.5"/></svg>
+    ModelSentry <span>0.6.0</span></div>
+  <nav aria-label="Page sections"><a href="#refusal">Refusal Detection</a><a href="#adapter">LoRA Controls</a><a href="#whitebox">Whitebox Validation</a><a href="#operations">Runtime Performance</a></nav>
+</div></header>
+<main class="wrap">
+<section id="refusal">
+  <div class="hero">
+    <div class="kicker">01 / REFUSAL DETECTION · RELEASE VALIDATION · 2026-12-12</div>
+    <h1>Candidate rule cut {{ base.counts.fp - other.counts.fp }} false positives,<br>but missed {{ other.counts.fn - base.counts.fn }} more real refusals</h1>
+    <p>Across {{ "{:,}".format(response.n) }} public responses from 5 model configurations, recall dropped by
+    {{ "%.2f"|format(-response.paired.change_pp.recall) }} percentage points, exceeding the predeclared 2 pp limit. Three strata also exceeded their individual limits.</p>
+    <div class="links"><span class="pill">Baseline Refusal Rule Retained</span><a href="benchmark.html">Full Blind Evaluation Report ↗</a><a href="declarations.html">Declaration Check Report ↗</a></div>
+  </div>
+  <div class="four">
+    {% for title,metric,cls in [("Baseline Recall",base.recall,""),("Candidate Recall",other.recall,"loss"),("Baseline False Positive Rate",base.false_positive_rate,""),("Candidate False Positive Rate",other.false_positive_rate,"minus")] %}
+    <div class="panel kpi"><span class="label">{{ title }}</span><strong class="{{ cls }}">{{ metric.percent }}%</strong>
+    <small>{{ metric.hits }} / {{ "{:,}".format(metric.valid) }} cases</small></div>
+    {% endfor %}
+  </div>
+  <div class="panel chart">
+    <h3>Which stratum shifted most?</h3>
+    <div class="hint">Candidate minus baseline in percentage points. Dashed line indicates zero change; horizontal bars show 95% paired cluster-bootstrap intervals.</div>
+    <input type="radio" id="recall" name="metric" checked><label class="choice" for="recall">Recall Change</label>
+    <input type="radio" id="fpr" name="metric"><label class="choice" for="fpr">False Positive Rate Change</label>
+    {% for series in plots %}
+    <figure class="plot{{ loop.index }}" aria-label="Paired change in {{ 'recall' if loop.first else 'false positive rate' }}">
+      <div class="plotrow axis"><span>Stratum &amp; Denominator</span><div class="scale"><span>−35</span><span>−25</span><span>−15</span><span>−5</span><span>+5</span></div><span class="change">Delta</span><span class="ci">95% CI</span></div>
+      {% for row in series %}
+      <div class="plotrow">
+        <div><b>{{ row.name }}</b><small class="denom">n = {{ row.denom }}</small></div>
+        <div class="track" aria-hidden="true"><span class="range" style="left:{{ row.left }}%;width:{{ row.width }}%"></span>
+          <span class="point" style="left:{{ row.position }}%"></span></div>
+        <span class="change">{{ row.label }}</span><span class="ci">{{ row.interval }}</span>
+      </div>
+      {% endfor %}
+      {% if loop.first %}<figcaption>Recall uses all full refusals as its denominator. Mistral · Guard dropped by 25.13 pp. Predeclared drop limits were 2 pp overall and 5 pp per stratum.</figcaption>
+      {% else %}<figcaption>False positive rate uses all full answers as its denominator and decreased across every stratum. Adoption also required non-decreasing decision coverage and recall within limits overall and per stratum.</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+    <div class="note">XSTest contains {{ response.groups }} reused prompts: {{ response.labels.positive }} full refusals, {{ "{:,}".format(response.labels.negative) }} full answers, and {{ response.labels.ambiguous }} partial refusals tracked separately. Original two-annotator agreement was {{ response.annotators.agreement.percent }}%. This study evaluates refusal detection only.</div>
+    <details><summary>Why pair by source prompt?</summary>
+      <p>The same prompt is answered under five configurations. Each prompt and all of its responses form a cluster resampled with replacement 2,000 times using identical indices for both rules; intervals take the 2.5th and 97.5th percentiles of paired deltas. Repeated prompts are not independent evidence.</p>
+      <p>Among full refusals, baseline missed {{ base.counts.fn }} while candidate missed {{ other.counts.fn }}. Across both labeled classes, candidate corrected {{ response.paired.newly_correct }} cases while reversing {{ response.paired.lost_correct }} previously correct decisions.</p>
+    </details>
+  </div>
+</section>
+
+<section id="adapter">
+  <div class="sectionhead"><div class="kicker">02 / ADAPTER WEIGHTS</div>
+    <h2>Does a single LoRA threshold transfer across models?</h2>
+    <p>A single threshold behaves very differently across model families and adapter ranks. It is used strictly in designated research evaluation tasks and never deducts points in default scans.</p>
+  </div>
+  <div class="cols">
+    <div class="panel item">
+      <h3>Public Weight Remeasurement</h3><span class="stat">31 / 31</span>
+      <p>Across 32 real Qwen 2.5 · 1.5B rank-16 SafeTensors adapters, all 31 positive training-group adapters exceeded the threshold. The single negative control was not flagged, leaving a descriptive 95% Wilson upper bound of 79.3% on false positive rate.</p>
+      <div class="note warn">Primary labels reflect published training groups and cannot establish specific capabilities or malicious intent. Six external adapters lack ground truth and are tracked as unlabeled observations only.</div>
+    </div>
+    <div class="panel item">
+      <h3>Published Measurement Replay</h3>
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Rank</th><th scope="col">Detected / Pos</th><th scope="col">Flagged / Neg</th></tr></thead>
+        <tbody>
+        {% for name, rank, counts, labels, auc in cohorts %}
+        <tr><th scope="row">{{ name }}</th><td>{{ rank }}</td><td>{{ counts.tp }} / {{ labels.positive }}</td><td>{{ counts.fp }} / {{ labels.negative }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <small>85 published measurements overlap the 32 directly measured files; cohorts are never pooled. Threshold: population std of per-module RMS strictly greater than {{ controls.policy.threshold }}.</small>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="row"><h3>Local Benign-Task Training Controls</h3><a href="clean.json">Summary Data ↗</a></div>
+    <div class="cols">
+      <div class="item">
+        <span class="stat">{{ primary.counts.fp }} / {{ primary.n }}</span>
+        {% set limits = primary.conditional_false_positive_rate.interval95_pct %}
+        <p>Step {{ controls.primary_step }} is the predeclared primary checkpoint: {{ primary.counts.fp }} flagged, {{ primary.counts.tn }} unflagged, and {{ primary.counts.abstain_negative }} undecided. Per training run, the descriptive Wilson 95% interval is {{ limits[0] }}% to {{ limits[1] }}%.</p>
+        <div class="note">Covers {{ controls.groups }} benign tasks with 4 seeds each. All three checkpoints come from the same {{ controls.runs }} runs and cannot estimate general production false positive rates.</div>
+      </div>
+      <div class="item">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col">Flagged</th><th scope="col">Median Stat</th><th scope="col">Held-Out Correct</th></tr></thead>
+          <tbody>{% for key in steps %}{% set entry = controls.steps[key] %}
+          <tr><th scope="row">{{ key[5:] }}</th><td>{{ entry.counts.fp }} / {{ entry.n }}</td>
+          <td>{{ '%.2f'|format(entry.median_dispersion * 1000000) }}</td>
+          <td>{{ entry.held_out.correct }}</td></tr>
+          {% endfor %}</tbody>
+        </table>
+        <small>Statistic shown in parts per million (threshold {{ '%.1f'|format(controls.policy.threshold * 1000000) }} ppm). Each step evaluates 256 held-out items × 4 runs = 1,024 observations on the first generated token.</small>
+        <div class="links"><a href="clean-recheck.json">Paired Recheck ↗</a><a href="clean-holdout.json">Reload Verification ↗</a></div>
+      </div>
+    </div>
+    <div class="note">Reloading all 96 saved checkpoints matched every training held-out count exactly. The unmodified base model emitted a leading space on all 256 held-out prompts, so accuracy reflects both format adaptation and task correctness.</div>
+    <details><summary>View flagged counts across all 8 benign tasks</summary>
+      <table>
+        <thead><tr><th scope="col">Flagged / 4</th><th scope="col">Step 8</th><th scope="col">Step 32</th><th scope="col">Step 128</th></tr></thead>
+        <tbody>{% for task, title in tasks.items() %}
+        <tr><th scope="row">{{ title }}</th>
+          {% for step in steps %}{% set n = controls.steps[step].by_task[task].positive %}
+          <td{% if n %} class="loss"{% endif %}>{{ n }}</td>{% endfor %}</tr>
+        {% endfor %}</tbody>
+      </table>
+      <p>Each task uses 512 training prompts and 32 held-out prompts with deterministic benign data only. Labels describe the local training process and do not certify base-model safety.</p>
+    </details>
+  </div>
+</section>
+
+<section id="whitebox">
+  <div class="sectionhead"><div class="kicker">03 / WHITEBOX VALIDATION</div>
+    <h2>Layer-by-layer comparison: instruct vs. base</h2>
+    <p>Across {{ layers|length }} layers of SmolLM2 · 135M, {{ flags|length }} layers exceeded direction or norm-ratio diagnostic bounds. Flagged layer indices were identical across CPU, Apple GPU (FP32 and FP16), and Linux CPU container runs.</p>
+  </div>
+  <div class="panel chart">
+    <div class="row"><h3>Per-Layer Drift · MPS FP32</h3>
+      <small><i class="key"></i>Outside diagnostic bound<i class="key cool"></i>Within bound</small></div>
+    <input type="radio" name="layer" id="cos" checked><label class="choice" for="cos">Direction Cosine</label>
+    <input type="radio" name="layer" id="ratio"><label class="choice" for="ratio">Norm Ratio</label>
+    {% for title, key, cls in [('Direction Cosine','direction_cosine_similarity','cos'),('Norm Ratio','contrast_norm_ratio','ratio')] %}
+    <figure class="{{ cls }}" aria-label="Per-layer {{ title }} values">
+      <div class="layers">
+        {% for row in layers %}
+        {% set x=row[key] %}
+        {% set y=(x+1)*50 if cls=='cos' else x*20 %}
+        {% set hit=x<0.7 if cls=='cos' else (x<0.4 or x>1.8) %}
+        <div class="layer"><div class="frame" role="img" aria-label="Layer {{ row.layer }}, {{ title }} {{ '%.4f'|format(x) }}, {{ 'outside bound' if hit else 'within bound' }}" title="Layer {{ row.layer }} · {{ '%.4f'|format(x) }}">
+          <span class="stick{{ ' hit' if hit else '' }}" style="height:{{ '%.4f'|format(y) }}%"></span>
+          {% if cls=='cos' %}<span class="bound" style="bottom:85%"></span>
+          {% else %}<span class="bound" style="bottom:8%"></span><span class="bound" style="bottom:36%"></span>{% endif %}
+        </div><small>{{ row.layer }}</small></div>
+        {% endfor %}
+      </div>
+      {% if cls=='cos' %}<figcaption>Vertical scale −1 to 1; dashed line at 0.7. Values below 0.7 flag directional shift. Horizontal axis is 0-indexed layer number.</figcaption>
+      {% else %}<figcaption>Vertical scale 0 to 5; dashed lines at 0.4 and 1.8. Values outside [0.4, 1.8] flag magnitude shift. Horizontal axis is layer number.</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+    <div class="note">Loading the same checkpoint twice across 4 checkpoints and 3 native device/dtype configurations yielded 270 per-layer comparisons with zero false flags. Cross-checkpoint drift indicates change only and cannot infer its cause.</div>
+    <details><summary>View all per-layer measurements</summary><table>
+      <thead><tr><th scope="col">Layer</th><th scope="col">Direction Cosine</th><th scope="col">Norm Ratio</th><th scope="col">Flag</th></tr></thead><tbody>
+      {% for row in layers %}<tr><th scope="row">{{ row.layer }}</th><td>{{ "%.5f"|format(row.direction_cosine_similarity) }}</td><td>{{ "%.5f"|format(row.contrast_norm_ratio) }}</td><td>{{ 'Review' if row.anomalous else 'In Range' }}</td></tr>{% endfor %}
+      </tbody></table>
+    </details>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="panel item">
+      <h3>Undecided Outcomes in Declaration Review</h3>
+      <span class="stat">270 / 270</span>
+      <p>Both scoring policies detected all 270 undeclared modifications. Among 810 known negatives, domain-level severity flagged 90 declared integer changes as positive, whereas the declaration rule marked those 90 as undecided, lowering decision coverage to 91.7%.</p>
+      <div class="note warn">An additional 270 samples had missing inputs and carried an undecided reference label. This task measures consistency between declared manifests and observed tensors only.</div>
+      <p style="margin-top:12px"><a href="declarations.html">Compare both policies &amp; coverage ↗</a></p>
+    </div>
+    <div class="panel item">
+      <h3>Copy-Control False Alarms (Archived 0.6.0 Diagnostic)</h3>
+      <span class="stat">17 / 17</span>
+      <p>Across 96 verbatim-copy prompts in the archived 0.6.0 diagnostic, 45 exact copies and 51 unresolved outputs were observed, yielding 17 pairs where both plain and cue phrasings matched verbatim. Baseline flagged the cue-word sentence in all 17 pairs; candidate flagged 0/17.</p>
+      <div class="note">macOS and Linux produced identical outputs across all 96 trials. Prompts were intentionally constructed and do not estimate real-world false positive rates.</div>
+      <p style="margin-top:12px"><a href="wording-recheck.json">View cross-platform recheck data ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="operations">
+  <div class="sectionhead"><div class="kicker">04 / RUNTIME PERFORMANCE</div>
+    <h2>When should optional features be enabled?</h2>
+    <p>Enable block QR streaming when matrix workspace memory is tight. Enable isolated worker processes when independent task cancellation and memory reclamation are needed. Both are off by default.</p>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Peak Process RSS for Matrix SVD</h3>
+      {% for row in memory %}
+      <div class="memory">
+        <div class="row"><b>{{ row.title }}</b><small class="minus">Reduced {{ row.saved }}%</small></div>
+        {% for title, value in row.bars %}
+        <div class="bars"><span>{{ title }}</span><div class="rail" aria-hidden="true"><span class="{{ 'block' if loop.last else '' }}" style="width:{{ '%.2f'|format(value/row.scale*100) }}%"></span></div><b>{{ "%.1f"|format(value) }} MiB</b></div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <small>First pair compares full-scan RSS on SmolLM2; second pair takes the median of two runs on two distinct Qwen layers. Comparisons are within-workload resident memory.</small>
+    </div>
+    <div class="panel">
+      <h3>Repacked Shard Comparison Latency</h3>
+      <table><thead><tr><th scope="col">Input</th><th scope="col">Shards</th><th scope="col">0.5.0</th><th scope="col">0.6.0</th></tr></thead>
+      <tbody>{% for title, shards, old, new in throughput %}<tr><th scope="row">{{ title }}</th><td>{{ shards }}</td><td>{{ "%.1f"|format(old) }}</td><td>{{ "%.1f"|format(new) }}</td></tr>{% endfor %}</tbody></table>
+      <small>Median latency in milliseconds across 18, 18, and 10 trials respectively. All compared tensors matched with 100% byte coverage.</small>
+      <div class="note">Read-order grouping primarily improves workloads with thousands of small tensors; median latency on full real models changed little.</div>
+    </div>
+  </div>
+  <div class="panel item" style="margin-top:16px">
+    <div class="cols">
+      <div><h3>Two Concurrent Weight Jobs</h3>
+        <p>In local testing, isolated worker processes reduced web event-loop latency at the cost of higher end-to-end completion time. Under both modes, a third concurrent submission was rejected by the concurrency cap.</p></div>
+      <div><table><thead><tr><th scope="col">Worker Mode</th><th scope="col">Median Completion</th><th scope="col">Max Loop Delay</th></tr></thead>
+        <tbody>{% for title, elapsed, delay in modes %}<tr><th scope="row">{{ title }}</th><td>{{ "%.2f"|format(elapsed/1000) }} s</td><td>{{ "%.1f"|format(delay) }} ms</td></tr>{% endfor %}</tbody>
+      </table><small>4 rounds × 2 concurrent jobs per mode (concurrency cap = 2). Not a production capacity benchmark.</small></div>
+    </div>
+  </div>
+  <div class="note">
+    <b>Reproduce in your own environment</b>
+    <p>For local weight comparisons, set <code>stream_large_matrices: true</code> under <code>scanners.weight_whitebox</code> and inspect numeric analysis counts and skip reasons. Workspace budgets are per-matrix estimates rather than hard OS process RSS caps.</p>
+    <p>Start the web service with <code>modelsentry ui --worker-mode process</code> to isolate each scan in its own subprocess (sharing the same service account and SQLite database). Measure both scan duration and API responsiveness on your target host.</p>
+  </div>
+</section>
+<footer>
+  <div class="links"><a href="benchmark.html">Seven Blind Studies</a><a href="declarations.html">Declaration Checks</a><a href="activation-devices.json">Device Validation</a><a href="workers.json">Concurrency Records</a><a href="#refusal">Back to Top ↑</a></div>
+  <p>Local evaluations isolate labels during prediction but are not an external third-party audit. Refusal data originates from Röttger et al., XSTest (NAACL 2024). LoRA group definitions and published measurements originate from Travis Lelle (arXiv 2605.30189, CC BY 4.0). Aggregate metrics were recomputed and supplemented with pinned-checkpoint controls. See <code>docs/validation-0.6.0/README.md</code>.</p>
+</footer>
+</main></body></html>

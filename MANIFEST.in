@@ -1,0 +1,49 @@
+include README.md LICENSE CHANGELOG.md SECURITY.md .dockerignore .gitattributes .github/workflows/ci.yml
+include docs/architecture-overview.svg docs/upgrade-0.5.0.md docs/upgrade-0.6.0.md docs/operations.md
+include docs/validation-0.6.0/README.md docs/validation-0.6.0/benchmark.html
+include docs/validation-0.6.0/index.html
+include docs/validation-0.6.0/activation-devices.json docs/validation-0.6.0/activation-import.json docs/validation-0.6.0/activation-profile.json
+include docs/validation-0.6.0/shards.json docs/validation-0.6.0/wording.json
+include docs/validation-0.6.0/wording-linux.json docs/validation-0.6.0/wording-recheck.json
+include docs/validation-0.6.0/declarations.json docs/validation-0.6.0/declarations.html
+include docs/validation-0.6.0/workers.json docs/validation-0.6.0/clean.json
+include docs/validation-0.6.0/clean-recheck.json docs/validation-0.6.0/clean-holdout.json
+include docs/validation-0.6.0/wide-matrix.json docs/validation-0.6.0/large-shards.json
+include docs/validation-0.6.0/metrics/xstest.json docs/validation-0.6.0/metrics/weights.json
+include docs/validation-0.6.0/metrics/published-qwen15.json docs/validation-0.6.0/metrics/published-qwen7.json
+include docs/validation-0.6.0/metrics/published-llama1.json docs/validation-0.6.0/metrics/published-rank8.json docs/validation-0.6.0/metrics/published-rank32.json
+include docs/validation-0.5.0/README.md
+include docs/validation-0.5.0/missing-overview-1280.png docs/validation-0.5.0/missing-overview-390.png
+include docs/validation-0.5.0/missing-modules-1280.png docs/validation-0.5.0/missing-comparison-full.png
+include docs/review-2026-12-12/README.md docs/review-2026-12-12/validation.md
+include docs/review-2026-12-12/checks.py docs/review-2026-12-12/observed.json
+include docs/review-2026-12-12/comparison-proof.png docs/review-2026-12-12/missing-modules.png docs/review-2026-12-12/missing-overview.png
+include configs/modelsentry_mock_demo.yaml configs/templates/response_review.json
+include configs/templates/new_model_template.yaml configs/templates/local_comparison.yaml
+include configs/templates/api_only.yaml configs/templates/web_policy.example.json
+include requirements/evaluator.txt requirements/core.txt requirements/dev.txt requirements/whitebox-cpu.txt
+include scripts/demo_benchmark.py scripts/demo_artifacts.py scripts/lock_dependencies.py scripts/verify_package.py
+include cloud/Dockerfile cloud/*.py cloud/*.sh cloud/README.md
+include benchmarks/*.py benchmarks/README.md
+include benchmarks/results-0.6.0.json benchmarks/validation-results-0.6.0.json
+include benchmarks/blind/*.py benchmarks/blind/README.md benchmarks/blind/run_isolated.sh
+include benchmarks/blind/Dockerfile benchmarks/blind/Dockerfile.dockerignore
+include benchmarks/blind/protocol.json benchmarks/blind/sources.json benchmarks/blind/receipts.json
+include benchmarks/blind/recheck.json benchmarks/blind/decision.json benchmarks/blind/activation-sources.json
+include benchmarks/blind/transfer.json benchmarks/blind/transfer-results.json benchmarks/blind/wording.json
+include benchmarks/blind/declarations.json benchmarks/blind/run_controls.sh benchmarks/blind/evidence.json
+include benchmarks/blind/clean.json benchmarks/blind/clean-base.json
+include benchmarks/blind/overview.html.j2
+include benchmarks/development.json benchmarks/evaluation.json benchmarks/validation.json
+include benchmarks/baseline-2026.12.1.json benchmarks/results.json benchmarks/validation-results.json
+include benchmarks/performance-0.2.0.json benchmarks/performance-0.5.0.json
+include benchmarks/performance-verification-0.2.0.json benchmarks/performance-verification-0.5.0.json
+include webui/.prettierrc.json webui/package.json webui/package-lock.json webui/index.html webui/tsconfig.json webui/vite.config.ts
+recursive-include webui/src *.ts *.tsx *.css
+recursive-include webui/tests *.mjs
+recursive-include webui/public *.ico *.svg *.png
+recursive-include tests *.py
+recursive-include src/modelsentry/server/static *.html *.css *.js *.ico *.png *.svg
+global-exclude *.py[cod] .DS_Store
+prune reports
+prune webui/node_modules

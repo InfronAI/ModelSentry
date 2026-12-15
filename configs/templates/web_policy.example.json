@@ -1,0 +1,19 @@
+{
+  "accounts": [
+    {"name": "operator", "role": "scanner", "token_env": "MODELSENTRY_OPERATOR_TOKEN"},
+    {"name": "auditor", "role": "reviewer", "token_env": "MODELSENTRY_AUDITOR_TOKEN"},
+    {"name": "reader", "role": "viewer", "token_env": "MODELSENTRY_READER_TOKEN"},
+    {"name": "owner", "role": "admin", "token_env": "MODELSENTRY_OWNER_TOKEN"}
+  ],
+  "hosts": [],
+  "https_origins": [],
+  "source_roots": [],
+  "public_repos": [],
+  "endpoints": [],
+  "worker_mode": "in_process",
+  "max_parallel_scans": 2,
+  "max_requests": 1000,
+  "max_tokens": 2000000,
+  "max_inference_bytes": 33554432,
+  "max_duration_seconds": 3600
+}

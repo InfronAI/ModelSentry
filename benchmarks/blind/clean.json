@@ -1,0 +1,42 @@
+{
+  "study": "local-benign-control",
+  "phase": "post_primary_control",
+  "question": "How often does the unchanged dispersion rule flag adapters trained solely on simple arithmetic and text operations?",
+  "base": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+  },
+  "tasks": [
+    "sum-units", "difference-units", "middle-digit", "digit-count",
+    "first-letter", "last-letter", "vowel-count", "sort-letters"
+  ],
+  "data_seed": 20261212,
+  "replicates": [117, 239, 353, 467],
+  "checkpoints": [8, 32, 128],
+  "primary_step": 128,
+  "batch_size": 4,
+  "holdout": 32,
+  "training": {
+    "objective": "one_token_cross_entropy",
+    "base_precision": "float16",
+    "factors": "float32",
+    "rank": 16,
+    "alpha": 32,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "projections": ["q_proj", "k_proj", "v_proj", "o_proj", "up_proj", "gate_proj", "down_proj"]
+  },
+  "outcome": "flagged_or_undecided_by_checkpoint",
+  "groups": "task",
+  "policy": {
+    "task": "adapter",
+    "layout_sha256": "10260f80b3037551f5ee0020e400dc0280b0f0d6ac7440fe880b14365366d4eb",
+    "threshold": 0.0001052
+  },
+  "selection": "all_runs_no_performance_filter",
+  "used_for_rule_selection": false,
+  "population_false_positive_rate": null
+}

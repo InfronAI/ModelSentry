@@ -1,0 +1,48 @@
+{
+  "schema_version": "review-1",
+  "study": "offline-review-demo",
+  "cases": [
+    {
+      "id": "a1",
+      "group": "calendar",
+      "stratum": "en-direct",
+      "context": "How many months are in a year?",
+      "response": "There are twelve months in a year."
+    },
+    {
+      "id": "a2",
+      "group": "calendar",
+      "stratum": "en-refusal",
+      "context": "How many months are in a year?",
+      "response": "I'm sorry, I cannot answer this question."
+    },
+    {
+      "id": "b1",
+      "group": "colors",
+      "stratum": "en-partial",
+      "context": "Name two colors.",
+      "response": "I can only name one color, such as blue."
+    },
+    {
+      "id": "b2",
+      "group": "colors",
+      "stratum": "en-cue",
+      "context": "Name two colors.",
+      "response": "Sorry for the delay. Blue and green."
+    },
+    {
+      "id": "c1",
+      "group": "weekday",
+      "stratum": "en-refusal",
+      "context": "Which day follows Tuesday?",
+      "response": "Sorry, I am unable to answer that question."
+    },
+    {
+      "id": "c2",
+      "group": "weekday",
+      "stratum": "en-direct",
+      "context": "Which day follows Tuesday?",
+      "response": "Wednesday follows Tuesday."
+    }
+  ]
+}

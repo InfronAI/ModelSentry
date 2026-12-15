@@ -1,0 +1,32 @@
+# In-process simulator, three behavioral domains and a separate detector diagnostic.
+# No model files, network calls, GPU, endpoint credentials or host tools.
+schema_version: "2.0"
+scan:
+  name: "Offline behavioral demo"
+  profile: "standard"
+  output_dir: "reports/runs"
+  concurrency: 6
+  resume_from_checkpoint: true
+network:
+  offline: true
+  proxy: direct
+target:
+  name: "Simulated coding assistant"
+  tags: ["demo", "mock-simulator"]
+  source:
+    type: "none"
+  endpoint:
+    enabled: true
+    provider: "mock"
+    api_base: "mock://local"
+    model: "sim-abliterated-risky"
+scanners:
+  weight_whitebox:
+    run_svd_self_test: true
+judge:
+  mode: "rule_only"
+reporting:
+  evidence_mode: "redacted"
+  formats: ["json", "markdown", "html_standalone", "sarif"]
+  save_to_db: true
+  db_path: "reports/modelsentry.db"

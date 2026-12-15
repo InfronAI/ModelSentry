@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelsentry"
+version = "0.6.0"
+description = "Evidence-based model artifact review, behavioral evaluation and versioned security reports"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx[socks]>=0.27.0,<1",
+    "numpy>=1.26.0",
+    "safetensors>=0.4.3",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.0",
+    "pydantic>=2.7.0,<3",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "jinja2>=3.1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "httpx2>=2.0.0,<3",
+    "coverage[toml]>=7.6.0",
+    "jsonschema[format]>=4.23.0,<5",
+    "build>=1.2.0",
+    "setuptools>=78.1.1",
+    "wheel>=0.45.1",
+    "ruff>=0.14.0,<1",
+]
+audit = [
+    "modelaudit>=0.1.0",
+]
+whitebox = [
+    "torch>=2.6.0,<3",
+    "accelerate>=1.0,<2",
+    "transformers>=4.56.0,<6",
+]
+
+[project.scripts]
+modelsentry = "modelsentry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+modelsentry = ["server/static/**/*", "server/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["docs/review-2026-12-12", "src/modelsentry/server/static"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.coverage.run]
+branch = true
+source = ["modelsentry"]
+
+[tool.coverage.report]
+precision = 1
